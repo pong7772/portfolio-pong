@@ -168,9 +168,13 @@ export default async function handler(
 
           const reader = uiStream.getReader();
           try {
-            while (true) {
+            let reading = true;
+            while (reading) {
               const { done, value } = await reader.read();
-              if (done) break;
+              if (done) {
+                reading = false;
+                break;
+              }
 
               if (value.type === 'error') {
                 if (!emittedText) {

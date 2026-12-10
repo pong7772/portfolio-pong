@@ -1,8 +1,13 @@
 {
+  "installCommand": "yarn install --ignore-engines",
   "functions": {
     "src/pages/api/chat.ts": {
       "memory": 1024,
-      "maxDuration": 10
+      "maxDuration": 30
+    },
+    "src/pages/api/ai-chat.ts": {
+      "memory": 1024,
+      "maxDuration": 30
     }
   },
   "buildCommand": "prisma generate && DIRECT_URL=\"${DIRECT_URL:-${POSTGRES_URL:-$DATABASE_URL}}\" prisma db push --skip-generate && node scripts/seed.js && yarn build"
