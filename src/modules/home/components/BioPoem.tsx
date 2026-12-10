@@ -29,7 +29,8 @@ const BioPoem = () => {
             won't compile.
             {'\n'}Who wants to build cool stuff that helps people learn and
             grow.
-            {'\n'}Living in Hasselt, with a heart still in Cambodia.
+            {'\n'}Rooted in Phnom Penh, shaped by journeys through Hasselt and
+            beyond.
             {'\n'}Visothipong
           </p>
           {!isPoemExpanded && (

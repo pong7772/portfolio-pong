@@ -1,13 +1,13 @@
 const canonicalUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app';
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app';
 const metaImage = `${canonicalUrl}/images/pongpf.png`;
 const metaDescription =
-  'Visothipong (រ័ត្ន សំណាងវិសុទ្ធិពង្ស, វិសុទ្ធិពង្ស) - Full-Stack Developer & EdTech Innovator from Cambodia. Led development of GEIP EdTech App and MoEYS EdTech projects serving 400,000+ students. Expert in PHP Laravel, Flutter, React Native, Next.js, and Firebase. Currently in Belgium, originally from Cambodia.';
+  'Roth Samnang Visothipong (រ័ត្ន សំណាងវិសុទ្ធិពង្ស, វិសុទ្ធិពង្ស) - Software Engineer & Education Specialist in Phnom Penh, Cambodia. Lead Developer of MoEYS EdTech / SLP EdTech (400,000+ installs, 700,000+ students examined) and GEIP national education systems. Expert in Flutter, Next.js, Go, PostgreSQL, and NestJS.';
 
 const defaultSEOConfig = {
   titleTemplate: '%s | Visothipong',
   defaultTitle:
-    'Visothipong (រ័ត្ន សំណាងវិសុទ្ធិពង្ស, វិសុទ្ធិពង្ស) - Full-Stack Developer & EdTech Innovator | GEIP & MoEYS EdTech',
+    'Roth Samnang Visothipong (រ័ត្ន សំណាងវិសុទ្ធិពង្ស) - Software Engineer & Education Specialist | MoEYS & SLP EdTech',
   description: metaDescription,
   canonical: canonicalUrl,
   additionalMetaTags: [

@@ -53,12 +53,14 @@ const Introduction = memo(({ stories = [] }: IntroductionProps) => {
         <div className='space-y-3 sm:space-y-4'>
           <ul className='ml-4 flex list-disc flex-col gap-1.5 text-sm text-neutral-700 dark:text-neutral-400 sm:ml-5 sm:flex-row sm:flex-wrap sm:gap-4 sm:text-base md:gap-6 lg:gap-8 xl:gap-10'>
             <li className='break-words'>
-              Full-Stack Developer & EdTech Innovator 🚀
+              Software Engineer &amp; Education Specialist 🚀
             </li>
             <li className='break-words'>
-              Currently in Belgium <span className='ml-1'>🇧🇪</span>
+              Based in Phnom Penh, Cambodia <span className='ml-1'>🇰🇭</span>
             </li>
-            <li className='break-words'>Cambodian 🇰🇭</li>
+            <li className='break-words'>
+              M.Ed. (RUPP / PXL Belgium 🇧🇪) &amp; B.Sc. Software Engineering
+            </li>
           </ul>
         </div>
       </div>
@@ -111,21 +113,30 @@ const Introduction = memo(({ stories = [] }: IntroductionProps) => {
             </h2>
           </div>
           <p className='text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 sm:text-base'>
-            I am a Full-Stack Developer with a proven track record of building
-            scalable solutions, including a national EdTech platform serving
-            over{' '}
-            <span className='font-semibold text-green-600 dark:text-green-400'>
-              1,000,000 students
-            </span>
-            . Currently pursuing a{' '}
-            <span className='font-medium text-blue-600 dark:text-blue-400'>
-              Master of Education and AI Project in Education
+            Software Engineer and Education Specialist with full-stack
+            experience since 2022 and 3+ years as{' '}
+            <span className='font-semibold text-neutral-900 dark:text-neutral-100'>
+              Lead Developer &amp; Project Coordinator
             </span>{' '}
-            in Cambodia and Belgium, I specialize in combining robust
-            engineering (
-            <span className='font-mono text-xs'>Laravel/Flutter/Next/Node</span>
-            ) with gamified learning experiences to drive global educational
-            impact.
+            of national education systems for Cambodia&apos;s Ministry of
+            Education, Youth and Sport (MoEYS / World Bank &amp; GPE GEIP). I
+            lead the{' '}
+            <span className='font-semibold text-green-600 dark:text-green-400'>
+              MoEYS EdTech / SLP EdTech platform (400,000+ installs, ~20,000
+              daily active students across 1,861 schools, and 700,000+ students
+              examined)
+            </span>{' '}
+            alongside national school, secondary education, and Model School
+            Standard management systems. Holding a{' '}
+            <span className='font-medium text-blue-600 dark:text-blue-400'>
+              Master of Education (Grade A, RUPP &amp; PXL Belgium exchange)
+            </span>{' '}
+            and a B.Sc. in Software Engineering (100% Scholarship, KIT), I build
+            scalable systems with{' '}
+            <span className='font-mono text-xs'>
+              Flutter / Next.js / Go / PostgreSQL / NestJS
+            </span>
+            .
           </p>
         </div>
       </div>

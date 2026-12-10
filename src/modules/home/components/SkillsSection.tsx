@@ -1,27 +1,37 @@
+import { FaJava } from 'react-icons/fa';
 import {
-  SiDart,
-  SiFlutter,
-  SiReact,
-  SiNodedotjs,
-  SiExpress,
-  SiNestjs,
-  SiLaravel,
-  SiNextdotjs,
-  SiVuedotjs,
-  SiNuxtdotjs,
-  SiRedux,
-  SiFirebase,
   SiAmazonaws,
-  SiPostgresql,
-  SiMongodb,
-  SiDocker,
-  SiGithub,
-  SiKotlin,
   SiAndroid,
+  SiAntdesign,
+  SiDart,
+  SiDocker,
+  SiExpress,
+  SiFigma,
+  SiFirebase,
+  SiFlutter,
+  SiGithub,
+  SiGitlab,
+  SiGo,
+  SiJavascript,
+  SiJenkins,
+  SiKotlin,
+  SiMongodb,
+  SiNestjs,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiNuxtdotjs,
+  SiPostgresql,
+  SiPrisma,
+  SiPython,
+  SiReact,
+  SiRedux,
+  SiSpringboot,
+  SiTailwindcss,
+  SiTypescript,
+  SiVuedotjs,
 } from 'react-icons/si';
 
 import SectionHeading from '@/common/components/elements/SectionHeading';
-import { STACKS } from '@/common/constant/stacks';
 
 interface SkillCategory {
   title: string;
@@ -36,12 +46,28 @@ interface SkillCategory {
 const SkillsSection = () => {
   const skillCategories: SkillCategory[] = [
     {
-      title: '🚀 Core Expertise',
-      description: 'Technologies used to scale applications to 400,000+ users',
+      title: '🚀 Core Full-Stack & Mobile Engineering',
+      description:
+        'Technologies powering national platforms with 400,000+ installs and 700,000+ examined students',
       skills: [
         {
-          name: 'Flutter',
-          icon: <SiFlutter size={24} className='text-blue-400' />,
+          name: 'Flutter (Android & iOS)',
+          icon: <SiFlutter size={24} className='text-sky-400' />,
+          isExpert: true,
+        },
+        {
+          name: 'Next.js',
+          icon: <SiNextdotjs size={24} />,
+          isExpert: true,
+        },
+        {
+          name: 'Go (Golang)',
+          icon: <SiGo size={24} className='text-cyan-500' />,
+          isExpert: true,
+        },
+        {
+          name: 'PostgreSQL',
+          icon: <SiPostgresql size={24} className='text-blue-600' />,
           isExpert: true,
         },
         {
@@ -49,8 +75,32 @@ const SkillsSection = () => {
           icon: <SiDart size={24} className='text-blue-500' />,
         },
         {
-          name: 'React Native',
+          name: 'TypeScript',
+          icon: <SiTypescript size={24} className='text-blue-400' />,
+        },
+        {
+          name: 'JavaScript',
+          icon: <SiJavascript size={24} className='text-yellow-400' />,
+        },
+        {
+          name: 'NestJS',
+          icon: <SiNestjs size={24} className='text-red-500' />,
+        },
+        {
+          name: 'React.js',
           icon: <SiReact size={24} className='text-sky-500' />,
+        },
+        {
+          name: 'React Native',
+          icon: <SiReact size={24} className='text-cyan-400' />,
+        },
+        {
+          name: 'Vue.js',
+          icon: <SiVuedotjs size={24} className='text-green-500' />,
+        },
+        {
+          name: 'Nuxt.js',
+          icon: <SiNuxtdotjs size={24} className='text-green-400' />,
         },
         {
           name: 'Kotlin',
@@ -61,123 +111,121 @@ const SkillsSection = () => {
           icon: <SiAndroid size={24} className='text-green-500' />,
         },
         {
-          name: 'PHP Laravel',
-          icon: STACKS['Laravel'] || (
-            <SiLaravel size={24} className='text-red-500' />
-          ),
-          isExpert: true,
-        },
-        {
           name: 'Node.js',
-          icon: STACKS['Node.js'] || (
-            <SiNodedotjs size={24} className='text-green-600' />
-          ),
+          icon: <SiNodedotjs size={24} className='text-green-600' />,
         },
         {
           name: 'Express.js',
-          icon: STACKS['Express'] || <SiExpress size={24} />,
+          icon: <SiExpress size={24} />,
         },
         {
-          name: 'Nest.js',
-          icon: <SiNestjs size={24} className='text-red-500' />,
+          name: 'Java',
+          icon: <FaJava size={24} className='text-orange-500' />,
         },
         {
-          name: 'React.js',
-          icon: STACKS['React.js'] || (
-            <SiReact size={24} className='text-sky-500' />
-          ),
+          name: 'Spring Boot',
+          icon: <SiSpringboot size={24} className='text-green-600' />,
         },
         {
-          name: 'Next.js',
-          icon: STACKS['Next.js'] || <SiNextdotjs size={24} />,
+          name: 'Python',
+          icon: <SiPython size={24} className='text-yellow-500' />,
         },
         {
-          name: 'Vue.js',
-          icon: STACKS['Vue.js'] || (
-            <SiVuedotjs size={24} className='text-green-500' />
-          ),
-        },
-        {
-          name: 'Nuxt.js',
-          icon: STACKS['Nuxt.js'] || (
-            <SiNuxtdotjs size={24} className='text-green-400' />
-          ),
-        },
-        {
-          name: 'Redux',
-          icon: STACKS['Redux'] || (
-            <SiRedux size={24} className='text-purple-500' />
-          ),
-        },
-        {
-          name: 'Firebase',
-          icon: STACKS['Firebase'] || (
-            <SiFirebase size={24} className='text-yellow-500' />
-          ),
-        },
-        {
-          name: 'AWS',
-          icon: <SiAmazonaws size={24} className='text-orange-500' />,
-        },
-        {
-          name: 'PostgreSQL',
-          icon: <SiPostgresql size={24} className='text-blue-600' />,
+          name: 'Prisma ORM',
+          icon: <SiPrisma size={24} className='text-emerald-500' />,
         },
         {
           name: 'MongoDB',
           icon: <SiMongodb size={24} className='text-green-500' />,
         },
+        {
+          name: 'Firebase',
+          icon: <SiFirebase size={24} className='text-yellow-500' />,
+        },
+        {
+          name: 'Tailwind CSS',
+          icon: <SiTailwindcss size={24} className='text-cyan-400' />,
+        },
+        {
+          name: 'Redux / Vuex',
+          icon: <SiRedux size={24} className='text-purple-500' />,
+        },
+        {
+          name: 'Ant Design',
+          icon: <SiAntdesign size={24} className='text-blue-500' />,
+        },
       ],
     },
     {
-      title: '🛠️ Engineering & Architecture',
+      title: '🛠️ Architecture, DevOps, Security & Integration',
       skills: [
         {
           name: 'Docker',
           icon: <SiDocker size={24} className='text-blue-500' />,
         },
         {
-          name: 'Git/GitHub',
+          name: 'Git & GitHub',
           icon: <SiGithub size={24} />,
         },
         {
-          name: 'CI/CD',
-          icon: <SiGithub size={24} className='text-purple-500' />,
+          name: 'GitLab CI/CD',
+          icon: <SiGitlab size={24} className='text-orange-500' />,
         },
         {
-          name: 'Microservices',
+          name: 'Jenkins',
+          icon: <SiJenkins size={24} className='text-red-500' />,
         },
         {
-          name: 'MVC',
+          name: 'AWS (Amplify, S3)',
+          icon: <SiAmazonaws size={24} className='text-orange-500' />,
         },
         {
-          name: 'Bloc Pattern',
+          name: 'Figma',
+          icon: <SiFigma size={24} className='text-pink-500' />,
         },
         {
-          name: 'Agile/Scrum',
+          name: 'Microservices & Distributed Systems',
         },
         {
-          name: 'TDD',
+          name: 'Single Sign-On (SSO)',
+        },
+        {
+          name: 'EMIS / HRMIS Identifier Integration',
+        },
+        {
+          name: 'Bloc Pattern & MVC',
+        },
+        {
+          name: 'Agile/Scrum & TDD',
         },
       ],
     },
     {
-      title: '🎓 EdTech & AI Specialization',
+      title: '🎓 Education Sector, E-Learning Standards & AI',
       skills: [
         {
-          name: 'Digital Worksheets',
+          name: 'Model School Standard Systems',
         },
         {
-          name: 'Adaptive Learning',
+          name: 'TUP & LUP Teacher Training Systems',
         },
         {
-          name: 'Gamification',
+          name: 'PISA & National Examination Platforms',
         },
         {
-          name: 'Learning Analytics',
+          name: 'SCORM, xAPI & H5P',
         },
         {
-          name: 'Instructional Design',
+          name: 'Adaptive & Remedial Learning',
+        },
+        {
+          name: 'Gamification & Learning Analytics',
+        },
+        {
+          name: 'Education Data Management & Research',
+        },
+        {
+          name: 'Artificial Intelligence (AI) in Education',
         },
       ],
     },
@@ -188,7 +236,8 @@ const SkillsSection = () => {
       <div className='space-y-2'>
         <SectionHeading title='Skills & Expertise' />
         <p className='text-sm text-neutral-600 dark:text-neutral-400'>
-          Technologies and tools I master, organized by expertise areas
+          Software engineering, national education systems, and e-learning
+          technologies
         </p>
       </div>
 
@@ -235,31 +284,34 @@ const SkillsSection = () => {
         ))}
       </div>
 
-      {/* Additional Skills Summary */}
+      {/* Key Highlights */}
       <div className='rounded-xl border border-neutral-200 bg-gradient-to-br from-neutral-50 to-neutral-100 p-6 dark:border-neutral-800 dark:from-neutral-900/50 dark:to-neutral-800/50'>
         <h3 className='mb-3 text-base font-semibold text-neutral-800 dark:text-neutral-200'>
-          🌟 Key Achievements
+          🌟 Key Highlights &amp; Impact
         </h3>
         <ul className='space-y-2 text-sm text-neutral-700 dark:text-neutral-300'>
           <li className='flex items-start gap-2'>
             <span className='mt-1 text-green-500'>✓</span>
             <span>
-              <strong>Scalability Expert:</strong> Managed platform with 20,000+
-              daily active users
+              <strong>National EdTech Scale:</strong> Lead developer of MoEYS
+              EdTech (SLP EdTech v3.0) — 400,000+ installs, ~20,000 daily active
+              students in 1,861 schools, and 700,000+ students examined
             </span>
           </li>
           <li className='flex items-start gap-2'>
             <span className='mt-1 text-green-500'>✓</span>
             <span>
-              <strong>Rapid Prototyping:</strong> Concept to deployment for
-              e-commerce and educational apps
+              <strong>Education Systems Leadership:</strong> Built GEIP Data
+              Management, Secondary Education DMS, and Model School Standard
+              systems integrated with MoEYS EMIS &amp; HRMIS
             </span>
           </li>
           <li className='flex items-start gap-2'>
             <span className='mt-1 text-green-500'>✓</span>
             <span>
-              <strong>Technical Educator:</strong> Simplifying complex coding
-              concepts for students and junior developers
+              <strong>Academic Excellence:</strong> Master of Education (M.Ed.,
+              Grade A, RUPP + PXL Belgium Exchange) &amp; B.Sc. in Software
+              Engineering (Grade A, 100% Full Scholarship, KIT)
             </span>
           </li>
         </ul>

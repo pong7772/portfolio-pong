@@ -25,9 +25,9 @@ const StructuredData = ({ type = 'Person', data }: StructuredDataProps) => {
           ],
           givenName: 'Roth Samnang',
           familyName: 'Visothipong',
-          jobTitle: 'Full-Stack Developer & EdTech Innovator',
+          jobTitle: 'Software Engineer & Education Specialist',
           description:
-            'Visothipong (រ័ត្ន សំណាងវិសុទ្ធិពង្ស, វិសុទ្ធិពង្ស) - Full-Stack Developer & EdTech Innovator from Cambodia. Led development of GEIP EdTech App and MoEYS EdTech projects serving 400,000+ students. Expert in PHP Laravel, Flutter, React Native, Next.js, and Firebase. Currently in Belgium, originally from Cambodia.',
+            'Roth Samnang Visothipong (រ័ត្ន សំណាងវិសុទ្ធិពង្ស, វិសុទ្ធិពង្ស) - Software Engineer & Education Specialist in Phnom Penh, Cambodia. Lead Developer of MoEYS EdTech / SLP EdTech (400,000+ installs, 700,000+ students examined) and GEIP national education systems. Expert in Flutter, Next.js, Go, PostgreSQL, and NestJS.',
           url: baseUrl,
           image: `${baseUrl}/images/pongpf.png`,
           email: 'visothipong7772@gmail.com',
@@ -43,11 +43,14 @@ const StructuredData = ({ type = 'Person', data }: StructuredDataProps) => {
             'EdTech',
             'GEIP EdTech',
             'MoEYS EdTech',
-            'PHP Laravel',
+            'SLP EdTech',
             'Flutter',
-            'React Native',
             'Next.js',
-            'Firebase',
+            'Go (Golang)',
+            'PostgreSQL',
+            'NestJS',
+            'React Native',
+            'Model School Standard',
             'Full-Stack Development',
             'Software Engineering',
             'Cambodia EdTech',
@@ -71,9 +74,9 @@ const StructuredData = ({ type = 'Person', data }: StructuredDataProps) => {
             '@type': 'Place',
             address: {
               '@type': 'PostalAddress',
-              addressCountry: 'BE',
-              addressLocality: 'Hasselt',
-              addressRegion: 'Limburg',
+              addressCountry: 'KH',
+              addressLocality: 'Phnom Penh',
+              addressRegion: 'Phnom Penh',
             },
           },
           nationality: {
@@ -88,21 +91,19 @@ const StructuredData = ({ type = 'Person', data }: StructuredDataProps) => {
           worksFor: [
             {
               '@type': 'Organization',
-              name: 'GEIP EdTech',
+              name: 'GEIP EdTech / MoEYS',
               description:
-                'GEIP EdTech Platform serving 400,000+ students in Cambodia',
-            },
-            {
-              '@type': 'Organization',
-              name: 'MoEYS EdTech',
-              description:
-                'Ministry of Education, Youth and Sport EdTech projects',
+                'Ministry of Education, Youth and Sport — SLP EdTech & GEIP education systems serving 400,000+ installs and 1,861 schools',
             },
           ],
           alumniOf: [
             {
               '@type': 'EducationalOrganization',
-              name: 'Hogeschool PXL',
+              name: 'Royal University of Phnom Penh (RUPP)',
+            },
+            {
+              '@type': 'EducationalOrganization',
+              name: 'PXL University of Applied Sciences and Arts (Hogeschool PXL)',
             },
             {
               '@type': 'EducationalOrganization',

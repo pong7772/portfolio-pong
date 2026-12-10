@@ -48,6 +48,7 @@ const Image = (props: ImageProps) => {
     typeof imgSrc === 'string' &&
     (imgSrc.startsWith('http://') ||
       imgSrc.startsWith('https://') ||
+      imgSrc.endsWith('.svg') ||
       imgSrc.includes('data:'));
 
   return (
