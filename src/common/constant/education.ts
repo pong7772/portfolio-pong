@@ -9,7 +9,7 @@ export const EDUCATION: EducationProps[] = [
     degree: 'Master of Education (M.Ed.)',
     start_year: 2024,
     end_year: 2026,
-    link: 'https://www.rupp.edu.kh',
+    link: 'https://fedrupp.org',
   },
   {
     school: 'PXL University of Applied Sciences and Arts (Hogeschool PXL)',

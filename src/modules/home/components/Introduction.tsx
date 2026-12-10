@@ -121,12 +121,20 @@ const Introduction = memo(({ stories = [] }: IntroductionProps) => {
             of national education systems for Cambodia&apos;s Ministry of
             Education, Youth and Sport (MoEYS / World Bank &amp; GPE GEIP). I
             lead the{' '}
+            <a
+              href='https://slp.fedrupp.org'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='font-semibold text-green-600 underline decoration-green-500/40 underline-offset-4 hover:decoration-green-500 dark:text-green-400'
+            >
+              MoEYS EdTech / SLP EdTech platform (slp.fedrupp.org)
+            </a>{' '}
+            — reaching{' '}
             <span className='font-semibold text-green-600 dark:text-green-400'>
-              MoEYS EdTech / SLP EdTech platform (400,000+ installs, ~20,000
-              daily active students across 1,861 schools, and 700,000+ students
-              examined)
+              400,000+ installs, ~20,000 daily active students across 1,861
+              schools, and 700,000+ students examined
             </span>{' '}
-            alongside national school, secondary education, and Model School
+            — alongside national school, secondary education, and Model School
             Standard management systems. Holding a{' '}
             <span className='font-medium text-blue-600 dark:text-blue-400'>
               Master of Education (Grade A, RUPP &amp; PXL Belgium exchange)

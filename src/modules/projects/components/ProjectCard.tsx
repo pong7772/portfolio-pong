@@ -13,9 +13,18 @@ const ProjectCard = ({
   slug,
   description,
   image,
+  link_demo,
   stacks,
   is_featured,
 }: ProjectItemProps) => {
+  let demoHostname = '';
+  if (link_demo) {
+    try {
+      demoHostname = new URL(link_demo).hostname.replace(/^www\./, '');
+    } catch {
+      demoHostname = '';
+    }
+  }
   let stacksArray: string[] = [];
   try {
     stacksArray = JSON.parse(stacks);
@@ -47,11 +56,19 @@ const ProjectCard = ({
           </div>
         </div>
         <div className='space-y-2 p-5'>
-          <div className='flex justify-between'>
-            <div className='cursor-pointer  text-lg text-neutral-700 transition-all duration-300 dark:text-neutral-300 dark:group-hover:text-teal-400 lg:group-hover:text-teal-600'>
+          <div className='flex items-start justify-between gap-2'>
+            <div className='cursor-pointer text-lg font-medium text-neutral-700 transition-all duration-300 dark:text-neutral-300 dark:group-hover:text-teal-400 lg:group-hover:text-teal-600'>
               {title}
             </div>
           </div>
+          {demoHostname && (
+            <div>
+              <span className='inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'>
+                <span className='h-1.5 w-1.5 rounded-full bg-teal-500' />
+                {demoHostname}
+              </span>
+            </div>
+          )}
           <p className='text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-400'>
             {description}
           </p>

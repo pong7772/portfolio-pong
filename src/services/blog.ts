@@ -168,16 +168,19 @@ export const getBlogList = async ({
 };
 
 export const getBlogDetail = async (
-  id: number,
+  idOrSlug: number | string,
 ): Promise<BlogDetailResponseProps> => {
   try {
     // Import prisma for server-side database access
     const prisma = (await import('@/common/libs/prisma')).default;
 
-    // Fetch from database
-    const blog = await prisma.blogs.findUnique({
-      where: { id },
-    });
+    // Fetch from database by numeric ID or string slug
+    const blog =
+      typeof idOrSlug === 'number' && !Number.isNaN(idOrSlug)
+        ? await prisma.blogs.findUnique({ where: { id: idOrSlug } })
+        : await prisma.blogs.findUnique({
+            where: { slug: String(idOrSlug) },
+          });
 
     if (!blog) {
       return { status: 404, data: null };

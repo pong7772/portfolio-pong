@@ -13,7 +13,7 @@ export const CAREERS: CareerProps[] = [
     start_date: '2023-09',
     end_date: null,
     industry: 'edtech',
-    link: 'https://moeys.gov.kh',
+    link: 'https://slp.fedrupp.org',
     responsibilities: [
       'Lead and fully manage the MoEYS EdTech application (renamed SLP EdTech in November 2026) for Grade 7–12 students on Android and iOS since its June 2024 release — grown to 400,000+ installs and ~20,000 daily active students across 1,861 schools.',
       'Led delivery of version 3.0 (November 2026), a complete rebuild and redesign introducing a new learning experience, school and QR-card sign-in, in-app account deletion, and strengthened privacy and security.',

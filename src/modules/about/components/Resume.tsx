@@ -101,65 +101,77 @@ const GEIP_SECTIONS = [
 const KEY_PROJECTS = [
   {
     project: 'MoEYS EdTech / SLP EdTech App (Android & iOS)',
+    url: 'https://slp.fedrupp.org',
     client: 'MoEYS, GEIP',
     description:
-      'Self-learning app for Grades 7–12 in 10 subjects; 400,000+ installs, ~20,000 daily active students, 1,861 schools',
+      'Self-learning app & web portal (slp.fedrupp.org, Google Play & App Store) for Grades 7–12 in 10 subjects; 400,000+ installs, ~20,000 daily active students, 1,861 schools',
   },
   {
     project: 'GEIP Examination System',
+    url: 'https://slp.fedrupp.org',
     client: 'MoEYS, GEIP',
     description:
       'PISA-style assessments, Bac II past papers and mock exams, and national exam access; 700,000+ students examined',
   },
   {
     project: 'GEIP Data Management System',
+    url: 'https://geipdataadmin.fedrupp.org',
     client: 'MoEYS, GEIP',
     description: 'Management and reporting of project education data',
   },
   {
     project: 'Secondary Education Data Management System',
+    url: 'https://slp.fedrupp.org',
     client: 'MoEYS',
     description: 'Data management for secondary schools',
   },
   {
     project: 'Model School Standard System',
+    url: 'https://slp.fedrupp.org',
     client: 'MoEYS, GEIP',
     description: 'System supporting the Model School Standard and assessments',
   },
   {
     project: 'GEIP Self-Learning Platform & Learning Management',
+    url: 'https://slp.fedrupp.org',
     client: 'MoEYS, GEIP',
     description: 'Lessons and course content for independent study',
   },
   {
     project: 'Faculty of Education Website',
+    url: 'https://fedrupp.org',
     client: 'Royal University of Phnom Penh',
-    description: 'Official Faculty of Education website',
+    description: 'Official Faculty of Education website (fedrupp.org)',
   },
   {
     project: 'Library Management System',
+    url: 'https://fedrupp.org',
     client: 'Royal University of Phnom Penh',
     description:
       'Library management system for RUPP, including library booking',
   },
   {
     project: 'Student Feedback System',
+    url: 'https://kit.edu.kh',
     client: 'Kirirom Institute of Technology',
     description:
       'Feedback from students to teachers and administrators (Next.js, Java Spring Boot, AWS)',
   },
   {
     project: 'Wireless Train-Ticket Mobile App',
+    url: 'https://paylessgate.jp',
     client: 'Paylessgate, Japan',
     description: 'Android app and SDK replacing physical train cards',
   },
   {
     project: 'SCS E-Learning Quiz App',
+    url: null,
     client: 'SCS E-Learning',
     description: 'Web dashboard and mobile quiz app; 10,000+ downloads',
   },
   {
     project: 'Social Platform for Tech Engineers',
+    url: 'https://github.com/pong7772/fullstack-socail-app',
     client: 'Personal project',
     description:
       'Community platform built with Vue/Nuxt, Express, Prisma and MongoDB',
@@ -567,7 +579,18 @@ const Resume = () => {
               {KEY_PROJECTS.map((item) => (
                 <tr key={item.project}>
                   <td className='py-2.5 pr-4 font-semibold text-neutral-800 dark:text-neutral-200'>
-                    {item.project}
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='text-blue-700 underline-offset-2 hover:underline dark:text-blue-400'
+                      >
+                        {item.project} ↗
+                      </a>
+                    ) : (
+                      item.project
+                    )}
                   </td>
                   <td className='py-2.5 pr-4 text-neutral-600 dark:text-neutral-400'>
                     {item.client}

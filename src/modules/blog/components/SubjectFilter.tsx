@@ -58,9 +58,9 @@ const subjects: Subject[] = [
   },
   {
     id: 'moeys-edtech',
-    name: 'MoEYS EdTech',
-    description: 'MoEYS and other EdTech projects',
-    tags: ['moeys', 'other'],
+    name: 'MoEYS & SLP EdTech',
+    description: 'SLP EdTech (slp.fedrupp.org) & MoEYS systems',
+    tags: ['moeys', 'slp', 'edtech', 'geip', 'other'],
     icon: <HiAcademicCap size={20} />,
     color: 'from-teal-500 to-cyan-600',
   },

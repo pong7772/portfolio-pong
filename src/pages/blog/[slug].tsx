@@ -23,7 +23,7 @@ const BlogDetailPage: NextPage<BlogDetailPageProps> = ({ blog }) => {
 
   const slug = `blog/${blogData?.slug}`;
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app';
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app';
   const canonicalUrl = `${baseUrl}/${slug}`;
   const description =
     formatExcerpt(blogData?.excerpt?.rendered) ||
@@ -108,18 +108,24 @@ const BlogDetailPage: NextPage<BlogDetailPageProps> = ({ blog }) => {
 export default BlogDetailPage;
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const blogId = context.query?.id as string;
+  const blogId = context.query?.id as string | undefined;
+  const slugParam = context.params?.slug as string | undefined;
 
-  if (!blogId) {
+  if (!blogId && !slugParam) {
     return {
       redirect: {
-        destination: '/',
+        destination: '/blog',
         permanent: false,
       },
     };
   }
 
-  const response = await getBlogDetail(parseInt(blogId));
+  const lookupKey =
+    blogId && !Number.isNaN(parseInt(blogId, 10))
+      ? parseInt(blogId, 10)
+      : (slugParam as string);
+
+  const response = await getBlogDetail(lookupKey);
 
   if (response?.status === 404) {
     return {
