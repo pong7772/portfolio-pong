@@ -1,0 +1,24 @@
+---
+id: 5
+chapter_id: 2
+chapter_title: 'Chapter 2 : Offline Sync, Auth & Scale'
+title: 'Releasing & Operating Apps for 400,000+ Installs'
+category: 'Flutter & Offline-First Mobile Apps'
+language: 'Flutter'
+difficulty: 'Hard'
+source: null
+cover_url: '/images/learn/flutter-mobile-dev.svg'
+source_url: null
+created_at: '2026-11-15'
+updated_at: '2026-12-01'
+is_playground: false
+is_comment: true
+---
+
+Once a mobile platform crosses hundreds of thousands of installs on Google Play and the Apple App Store, backward compatibility and staged rollouts become critical engineering habits.
+
+### Production Release Checklist
+
+1. **API Version Negotiation:** Send `X-App-Version` and `X-Platform` headers on every request so backend microservices can support older APK versions gracefully while prompting critical upgrades.
+2. **App Bundle Size Budgets:** Build Android App Bundles (`flutter build appbundle --obfuscate --split-debug-info=build/symbols`) to shrink download sizes for students on metered mobile data.
+3. **Staged Rollouts:** Roll out major rebuilds (such as SLP EdTech v3.0) to `5% -> 25% -> 100%` while monitoring crash-free session rates and ANR metrics.

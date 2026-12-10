@@ -10,13 +10,14 @@ interface LearnModuleProps {
 
 const LearnModule = ({ contents }: LearnModuleProps) => {
   return (
-    <div className='grid gap-5 pt-2 sm:grid-cols-2'>
+    <div className='grid grid-cols-1 gap-5 pt-2 sm:grid-cols-2'>
       {contents?.map((content, index) => (
         <motion.div
-          key={index}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.3, delay: index * 0.1 }}
+          key={content.slug || index}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, delay: index * 0.05 }}
+          className='h-full'
         >
           <LearnCard {...content} />
         </motion.div>

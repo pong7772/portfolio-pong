@@ -1,0 +1,40 @@
+---
+id: 3
+chapter_id: 2
+chapter_title: 'Chapter 2 : Concurrency, Postgres & Docker'
+title: 'Bounded Worker Pools for Exam Scoring Peaks'
+category: 'Go (Golang) Microservices & High Concurrency'
+language: 'Go'
+difficulty: 'Medium'
+source: null
+cover_url: '/images/learn/golang-microservices.svg'
+source_url: null
+created_at: '2026-11-15'
+updated_at: '2026-12-01'
+is_playground: false
+is_comment: true
+---
+
+Spawning unbounded goroutines under sudden traffic spikes can overwhelm downstream PostgreSQL connections. A **bounded worker pool** applies natural backpressure and keeps database CPU stable:
+
+```go
+func RunScoringWorkers(ctx context.Context, jobs <-chan Submission, workers int, scorer Scorer) {
+	for i := 0; i < workers; i++ {
+		go func() {
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case sub, ok := <-jobs:
+					if !ok {
+						return
+					}
+					_ = scorer.ScoreAndPersist(ctx, sub)
+				}
+			}
+		}()
+	}
+}
+```
+
+Match worker concurrency to your PostgreSQL connection budget so scoring bursts finish smoothly without lock contention.

@@ -61,17 +61,22 @@ const BlogDetail = ({
         )}
       </div>
       {tagList?.length >= 1 && (
-        <div className='my-10 space-y-2'>
-          <h6 className='text-lg font-medium'>Tags:</h6>
-          <div className='flex flex-wrap gap-2 pt-2'>
+        <div className='my-10 space-y-2.5'>
+          <h6 className='text-sm font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400'>
+            Explore Related Topics
+          </h6>
+          <div className='flex flex-wrap gap-2 pt-1'>
             {tagList?.map((tag) => (
-              <div
+              <a
                 key={tag?.term_id}
-                className='rounded-full bg-neutral-200 px-4 py-1 text-[14px] font-medium text-neutral-600 dark:bg-neutral-700 dark:text-neutral-200'
+                href={`/blog?tag=${encodeURIComponent(tag?.name)}`}
+                className='rounded-full border border-neutral-200 bg-neutral-50 px-3.5 py-1 text-xs font-medium text-neutral-700 transition hover:border-sky-400 hover:bg-sky-50 hover:text-sky-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-sky-600 dark:hover:text-sky-300 sm:text-sm'
               >
-                <span className='mr-1 font-semibold'>#</span>
-                {tag?.name.charAt(0).toUpperCase() + tag?.name.slice(1)}
-              </div>
+                <span className='mr-1 font-semibold text-sky-600 dark:text-sky-400'>
+                  #
+                </span>
+                {tag?.name}
+              </a>
             ))}
           </div>
         </div>

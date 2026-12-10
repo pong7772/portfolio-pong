@@ -88,9 +88,9 @@ const PersonalProfessionalDevelopment = () => {
       <NextSeo
         title={`${PAGE_TITLE} - Visothipong`}
         description={PAGE_DESCRIPTION}
-        canonical={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app'}/pxl/personal-professional-development`}
+        canonical={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app'}/pxl/personal-professional-development`}
         openGraph={{
-          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app'}/pxl/personal-professional-development`,
+          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app'}/pxl/personal-professional-development`,
           title: `${PAGE_TITLE} - Visothipong`,
           description: PAGE_DESCRIPTION,
           type: 'website',

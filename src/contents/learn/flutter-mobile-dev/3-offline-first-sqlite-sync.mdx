@@ -1,0 +1,53 @@
+---
+id: 3
+chapter_id: 2
+chapter_title: 'Chapter 2 : Offline Sync, Auth & Scale'
+title: 'Offline-First Practice & Background Sync'
+category: 'Flutter & Offline-First Mobile Apps'
+language: 'Flutter'
+difficulty: 'Medium'
+source: null
+cover_url: '/images/learn/flutter-mobile-dev.svg'
+source_url: null
+created_at: '2026-11-15'
+updated_at: '2026-12-01'
+is_playground: false
+is_comment: true
+---
+
+Students in provincial schools frequently study on intermittent mobile connections. An **offline-first outbox queue** lets learners download lessons once, practice completely offline, and synchronize attempts automatically when connectivity returns.
+
+### Outbox Queue Schema in SQLite
+
+```sql
+CREATE TABLE pending_submissions (
+  id TEXT PRIMARY KEY,
+  lesson_id TEXT NOT NULL,
+  payload_json TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  retry_count INTEGER DEFAULT 0
+);
+```
+
+### Idempotent Synchronization Loop
+
+```dart
+Future<void> flushOutbox(Database db, ApiClient api) async {
+  final rows = await db.query('pending_submissions', orderBy: 'created_at ASC');
+  for (final row in rows) {
+    final id = row['id'] as String;
+    try {
+      // Client-generated UUID guarantees idempotency on the server
+      await api.post('/v3/attempts/sync', data: {
+        'idempotency_key': id,
+        'payload': row['payload_json'],
+      });
+      await db.delete('pending_submissions', where: 'id = ?', whereArgs: [id]);
+    } catch (_) {
+      break; // Stop on network failure and retry on next connectivity event
+    }
+  }
+}
+```
+
+Using a client-generated `idempotency_key` ensures that even if the connection drops after the server saves the attempt, retrying never creates duplicate score records.

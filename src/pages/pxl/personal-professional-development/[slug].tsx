@@ -23,7 +23,7 @@ const PPDDetailPage: NextPage<PPDDetailPageProps> = ({ post }) => {
 
   const slug = `ppd/${postData?.slug}`;
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app';
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app';
   const canonicalUrl = `${baseUrl}/pxl/personal-professional-development/${postData?.slug}`;
   const description =
     formatExcerpt(postData?.excerpt?.rendered) ||

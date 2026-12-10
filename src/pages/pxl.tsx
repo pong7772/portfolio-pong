@@ -20,9 +20,9 @@ const PxlPage: NextPage<PxlPageProps> = () => {
       <NextSeo
         title={`${PAGE_TITLE} - Visothipong`}
         description={PAGE_DESCRIPTION}
-        canonical={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app'}/pxl`}
+        canonical={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app'}/pxl`}
         openGraph={{
-          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app'}/pxl`,
+          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app'}/pxl`,
           title: `${PAGE_TITLE} - Visothipong`,
           description: PAGE_DESCRIPTION,
           type: 'website',

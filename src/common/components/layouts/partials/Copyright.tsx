@@ -1,18 +1,15 @@
 const Copyright = () => {
   return (
-    <div className='flex items-center gap-1 px-3 py-1  text-sm text-neutral-600 dark:text-neutral-600'>
+    <div className='flex flex-wrap items-center gap-1 px-3 py-1 text-xs text-neutral-600 dark:text-neutral-500'>
       <span>©</span>
       <span>{new Date().getFullYear()}</span>
-      <span>with</span>
-      <span className='animate-pulse text-red-500'>❤</span>
-      <span>by</span>
       <a
         href='https://github.com/pong7772'
         target='_blank'
         rel='noopener noreferrer'
       >
-        <span className='cursor-pointer hover:dark:text-neutral-400'>
-          visothipong
+        <span className='cursor-pointer font-medium hover:text-neutral-900 hover:dark:text-neutral-300'>
+          Roth Samnang Visothipong
         </span>
       </a>
     </div>

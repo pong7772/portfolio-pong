@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import Container from '@/common/components/elements/Container';
 import StructuredData from '@/common/components/elements/StructuredData';
 import prisma from '@/common/libs/prisma';
+import { ProjectItemProps } from '@/common/types/projects';
 import { Story } from '@/common/types/stories';
 
 // Lazy load heavy components
@@ -15,9 +16,10 @@ const Home = dynamic(() => import('@/modules/home'), {
 
 interface HomePageProps {
   stories: Story[];
+  featuredProjects: ProjectItemProps[];
 }
 
-const HomePage: NextPage<HomePageProps> = ({ stories }) => {
+const HomePage: NextPage<HomePageProps> = ({ stories, featuredProjects }) => {
   const canonicalUrl =
     process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app';
   const metaDescription =
@@ -84,9 +86,10 @@ const HomePage: NextPage<HomePageProps> = ({ stories }) => {
         ]}
       />
       <StructuredData type='Person' />
+      <StructuredData type='ProfilePage' />
       <StructuredData type='WebSite' />
       <Container data-aos='fade-up'>
-        <Home stories={stories} />
+        <Home stories={stories} featuredProjects={featuredProjects} />
       </Container>
     </>
   );
@@ -94,28 +97,31 @@ const HomePage: NextPage<HomePageProps> = ({ stories }) => {
 
 export const getStaticProps: GetStaticProps = async () => {
   try {
-    const stories = await prisma.stories.findMany({
-      where: {
-        is_show: true,
-      },
-      orderBy: {
-        order: 'asc',
-      },
-      take: 10, // Limit to 10 stories for faster load
-    });
+    const [stories, featuredProjects] = await Promise.all([
+      prisma.stories.findMany({
+        where: { is_show: true },
+        orderBy: { order: 'asc' },
+        take: 10,
+      }),
+      prisma.projects.findMany({
+        where: { is_show: true, is_featured: true },
+        orderBy: [{ is_featured: 'desc' }, { updated_at: 'desc' }],
+        take: 4,
+      }),
+    ]);
 
     return {
       props: {
         stories: JSON.parse(JSON.stringify(stories)),
+        featuredProjects: JSON.parse(JSON.stringify(featuredProjects)),
       },
-      // Revalidate every 60 seconds (ISR)
       revalidate: 60,
     };
   } catch (error) {
-    // Error fetching stories
     return {
       props: {
         stories: [],
+        featuredProjects: [],
       },
       revalidate: 60,
     };

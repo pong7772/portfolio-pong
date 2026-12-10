@@ -1,0 +1,40 @@
+---
+id: 4
+chapter_id: 2
+chapter_title: 'Chapter 2 : Offline Sync, Auth & Scale'
+title: 'School QR-Card Sign-In & Secure Token Storage'
+category: 'Flutter & Offline-First Mobile Apps'
+language: 'Flutter'
+difficulty: 'Medium'
+source: null
+cover_url: '/images/learn/flutter-mobile-dev.svg'
+source_url: null
+created_at: '2026-11-15'
+updated_at: '2026-12-01'
+is_playground: false
+is_comment: true
+---
+
+Many Grade 7–12 students do not use personal email accounts. School-issued **QR sign-in cards** turn a 3-minute typing struggle into a 2-second scan while maintaining strong cryptographic security.
+
+### Signed Short-Lived / Scoped QR Payloads
+
+Never encode raw plaintext passwords inside a printed QR code. Instead, encode an opaque signed school enrollment token paired with a verification check:
+
+```dart
+Future<AuthSession> signInWithQrToken(String scannedPayload) async {
+  final uri = Uri.tryParse(scannedPayload);
+  final token = uri?.queryParameters['t'];
+  if (token == null || token.length < 32) {
+    throw const FormatException('Invalid school QR card');
+  }
+
+  final session = await authApi.exchangeQrCard(token: token);
+  await secureStorage.write(key: 'access_token', value: session.accessToken);
+  await secureStorage.write(key: 'refresh_token', value: session.refreshToken);
+  return session;
+}
+```
+
+- Store tokens in `FlutterSecureStorage` (Keychain on iOS, Keystore on Android).
+- Provide a clear in-app **Switch Student** and **Delete Account** flow to support shared school tablets and App Store / Google Play privacy guidelines.

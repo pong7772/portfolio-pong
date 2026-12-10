@@ -20,52 +20,53 @@ const LearnCard = ({
 }: ContentProps) => {
   const { data } = useSWR(`/api/learn?slug=${slug}`, fetcher);
 
-  const lessonCount = data?.count ?? '0';
+  const lessonCount = data?.count ?? 0;
 
   return (
-    <Link href={`/learn/${slug}`}>
-      <Card className='group relative cursor-pointer border border-neutral-200 dark:border-neutral-900 lg:hover:scale-[102%]'>
+    <Link href={`/learn/${slug}`} className='block h-full'>
+      <Card className='group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-neutral-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900/70 dark:hover:border-sky-700/70'>
         {is_new && (
-          <div className='absolute right-0 top-0 z-[2] flex items-center gap-1 rounded-bl-xl rounded-tr-xl bg-yellow-300 px-2 py-1 text-[13px] font-medium text-emerald-950'>
-            <NewIcon size={15} />
-            <span>New</span>
+          <div className='absolute right-0 top-0 z-[2] flex items-center gap-1 rounded-bl-xl rounded-tr-xl bg-amber-300 px-2.5 py-1 text-xs font-semibold text-neutral-950 shadow-sm'>
+            <NewIcon size={14} />
+            <span>New Course</span>
           </div>
         )}
-        <div className='relative'>
+
+        <div className='relative aspect-[16/9] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-800'>
           <Image
             src={image}
-            width={600}
-            height={300}
+            fill
             alt={title}
-            className='h-48 rounded-t-xl object-cover object-left'
+            className='object-cover transition-transform duration-500 group-hover:scale-105'
           />
-          <div className='absolute left-0 top-0 flex h-full w-full items-center justify-center gap-1 rounded-t-xl bg-black text-sm font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-80'>
-            <span>View Lessons</span>
+          <div className='absolute inset-0 flex items-center justify-center gap-1 bg-neutral-950/75 text-sm font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100'>
+            <span>Start Learning</span>
             <ViewIcon size={20} />
           </div>
         </div>
-        <div className='flex flex-col justify-between space-y-3 p-5'>
+
+        <div className='flex flex-1 flex-col justify-between space-y-4 p-5'>
           <div className='space-y-2'>
-            <div className='flex justify-between'>
-              <div className='cursor-pointer  text-lg text-neutral-700 transition-all duration-300 dark:text-neutral-300 dark:group-hover:text-teal-400 lg:group-hover:text-teal-600'>
-                {title}
-              </div>
-            </div>
-            <p className='text-[.9375rem] leading-relaxed text-neutral-700 dark:text-neutral-400'>
+            <h3 className='text-base font-semibold leading-snug text-neutral-800 transition-colors group-hover:text-sky-600 dark:text-neutral-100 dark:group-hover:text-sky-400 sm:text-lg'>
+              {title}
+            </h3>
+            <p className='line-clamp-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400'>
               {description}
             </p>
           </div>
-          <div className='flex gap-4 text-neutral-600 dark:text-neutral-400'>
-            <div className='flex items-center gap-1'>
-              <LessonIcon size={16} />
-              <span className='ml-0.5 text-sm'>
-                {`${lessonCount} ${lessonCount > 1 ? 'Lessons' : 'Lesson'}`}
-              </span>
-            </div>
-            <div className='flex items-center gap-1'>
-              <LevelIcon size={16} />
-              <span className='ml-0.5 text-sm'>{level}</span>
-            </div>
+
+          <div className='flex items-center justify-between border-t border-neutral-100 pt-3.5 text-xs text-neutral-600 dark:border-neutral-800/80 dark:text-neutral-400'>
+            <span className='flex items-center gap-1.5 font-medium'>
+              <LessonIcon
+                size={15}
+                className='text-sky-600 dark:text-sky-400'
+              />
+              {`${lessonCount} ${Number(lessonCount) === 1 ? 'Lesson' : 'Lessons'}`}
+            </span>
+            <span className='inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2.5 py-0.5 font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300'>
+              <LevelIcon size={14} />
+              {level}
+            </span>
           </div>
         </div>
       </Card>

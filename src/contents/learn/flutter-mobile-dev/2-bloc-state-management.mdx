@@ -1,0 +1,51 @@
+---
+id: 2
+chapter_id: 1
+chapter_title: 'Chapter 1 : Architecture & UI Foundations'
+title: 'Predictable State Management with BLoC'
+category: 'Flutter & Offline-First Mobile Apps'
+language: 'Flutter'
+difficulty: 'Medium'
+source: null
+cover_url: '/images/learn/flutter-mobile-dev.svg'
+source_url: null
+created_at: '2026-11-15'
+updated_at: '2026-12-01'
+is_playground: false
+is_comment: true
+---
+
+In interactive quiz and examination flows, predictable state transitions prevent duplicate submissions and timer race conditions. The **BLoC (Business Logic Component)** pattern models every user action as an explicit event and every UI screen state as an immutable value.
+
+### Modeling a Quiz Session State
+
+```dart
+sealed class QuizState {
+  const QuizState();
+}
+
+class QuizLoading extends QuizState {}
+
+class QuizInProgress extends QuizState {
+  final List<Question> questions;
+  final int currentIndex;
+  final Map<String, String> selectedAnswers;
+
+  const QuizInProgress({
+    required this.questions,
+    required this.currentIndex,
+    required this.selectedAnswers,
+  });
+}
+
+class QuizSubmitted extends QuizState {
+  final int score;
+  final bool syncedToServer;
+  const QuizSubmitted({required this.score, required this.syncedToServer});
+}
+```
+
+### Best Practices Learned in Production
+
+- Persist every `AnswerSelected` event to local storage **before** emitting the updated UI state so unexpected app restarts never lose a student's progress.
+- Keep widgets pure: UI components dispatch events and render `QuizState` without calling HTTP clients directly.

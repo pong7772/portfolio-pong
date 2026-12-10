@@ -13,7 +13,7 @@ import ContentDetailHeader from '@/modules/learn/components/ContentDetailHeader'
 const LearnContentDetailPage: NextPage<{ data: MdxFileContentProps }> = ({
   data,
 }) => {
-  const { content, frontMatter } = data;
+  const { slug, content, frontMatter } = data;
 
   const router = useRouter();
   const currentUrl = router.asPath;
@@ -22,26 +22,37 @@ const LearnContentDetailPage: NextPage<{ data: MdxFileContentProps }> = ({
   const meta = frontMatter;
 
   const PAGE_TITLE = meta?.title;
-  const PAGE_DESCRIPTION = `Learn ${meta?.category} - ${PAGE_TITLE} with detailed explanations`;
+  const PAGE_DESCRIPTION = `Learn ${meta?.category} — ${PAGE_TITLE} by Roth Samnang Visothipong.`;
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app';
+  const canonicalUrl = `${baseUrl}/learn/${parentSlug}/${slug || ''}`;
+  const ogImage =
+    typeof meta?.cover_url === 'string' && meta.cover_url.startsWith('http')
+      ? meta.cover_url
+      : `${baseUrl}${meta?.cover_url || '/images/pongpf.png'}`;
 
   return (
     <>
       <NextSeo
-        title={`Learn ${meta?.category} : ${PAGE_TITLE} - Ryan Aulia`}
+        title={`${PAGE_TITLE} — ${meta?.category}`}
         description={PAGE_DESCRIPTION}
+        canonical={canonicalUrl}
         openGraph={{
           type: 'article',
+          url: canonicalUrl,
+          title: `${PAGE_TITLE} — ${meta?.category} | Roth Samnang Visothipong`,
+          description: PAGE_DESCRIPTION,
           article: {
             publishedTime: meta?.updated_at,
             modifiedTime: meta?.updated_at,
-            authors: ['Ryan Aulia'],
+            authors: ['Roth Samnang Visothipong'],
           },
           images: [
             {
-              url: meta?.cover_url as string,
+              url: ogImage,
             },
           ],
-          siteName: 'Ryan Aulia',
+          siteName: 'Roth Samnang Visothipong Portfolio',
         }}
       />
       <Container data-aos='fade-up' className='mb-10'>

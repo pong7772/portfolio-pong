@@ -1,0 +1,59 @@
+---
+id: 1
+chapter_id: 1
+chapter_title: 'Chapter 1 : Architecture & UI Foundations'
+title: 'Clean Flutter Architecture & Khmer Typography'
+category: 'Flutter & Offline-First Mobile Apps'
+language: 'Flutter'
+difficulty: 'Easy'
+source: null
+cover_url: '/images/learn/flutter-mobile-dev.svg'
+source_url: null
+created_at: '2026-11-15'
+updated_at: '2026-12-01'
+is_playground: false
+is_comment: true
+---
+
+Building mobile applications that serve hundreds of thousands of Cambodian students requires clean separation of concerns and reliable Khmer script rendering across entry-level Android and iOS devices.
+
+### Layered Feature-First Project Structure
+
+Organizing a production Flutter codebase by feature keeps presentation, domain rules, and data repositories isolated and testable:
+
+```text
+lib/
+  core/
+    network/       # Dio client, retry & offline interceptors
+    storage/       # SQLite / Drift & FlutterSecureStorage
+    theme/         # Khmer-first typography & dark/light tokens
+  features/
+    practice/
+      data/        # Remote API + local SQLite data sources
+      domain/      # Entities & repository interfaces
+      presentation/# BLoC cubits, screens, and reusable widgets
+```
+
+### Reliable Khmer Script Rendering
+
+Khmer vowels and subscripts stack vertically, which can clip if `height` (line-height) is too tight. Configure a dedicated `TextTheme` with generous line height:
+
+```dart
+TextTheme buildKhmerTextTheme(TextTheme base) {
+  return base.copyWith(
+    bodyLarge: base.bodyLarge?.copyWith(
+      fontFamily: 'KantumruyPro',
+      fontSize: 16,
+      height: 1.75,
+    ),
+    titleMedium: base.titleMedium?.copyWith(
+      fontFamily: 'KantumruyPro',
+      fontWeight: FontWeight.w600,
+      height: 1.6,
+    ),
+  );
+}
+```
+
+- Always test mixed Khmer and Latin math formulas on small `360dp`-wide screens.
+- Avoid fixed pixel heights on quiz option cards so multi-line explanations expand naturally.

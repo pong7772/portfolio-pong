@@ -1,0 +1,32 @@
+---
+id: 4
+chapter_id: 2
+chapter_title: 'Chapter 2 : Concurrency, Postgres & Docker'
+title: 'PostgreSQL Connection Pooling & Composite Indexes'
+category: 'Go (Golang) Microservices & High Concurrency'
+language: 'PostgreSQL'
+difficulty: 'Medium'
+source: null
+cover_url: '/images/learn/golang-microservices.svg'
+source_url: null
+created_at: '2026-11-15'
+updated_at: '2026-12-01'
+is_playground: false
+is_comment: true
+---
+
+Most backend bottlenecks in education data systems trace back to unindexed filter columns or misconfigured connection pools.
+
+### Composite Indexes for School Dashboards
+
+When teachers query student progress by `school_id`, `grade`, and `updated_at`, align your B-Tree index with the exact equality-then-sort order:
+
+```sql
+CREATE INDEX CONCURRENTLY idx_learner_progress_school_grade
+ON learner_progress (school_id, grade, updated_at DESC);
+```
+
+### Tuning `pgxpool` in Go
+
+- Set `MaxConns` conservatively per service replica (e.g. `15–25`) so total connections across all replicas stay well below Postgres `max_connections` (or route through PgBouncer).
+- Set `MaxConnLifetime` (`30m`) and `HealthCheckPeriod` (`1m`) to recycle stale network sockets cleanly.

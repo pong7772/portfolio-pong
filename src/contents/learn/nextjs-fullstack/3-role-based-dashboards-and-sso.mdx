@@ -1,0 +1,33 @@
+---
+id: 3
+chapter_id: 2
+chapter_title: 'Chapter 2 : Security, Performance & SEO'
+title: 'Role-Based Education Dashboards & SSO'
+category: 'Full-Stack Next.js, TypeScript & Prisma'
+language: 'TypeScript'
+difficulty: 'Medium'
+source: null
+cover_url: '/images/learn/nextjs-fullstack.svg'
+source_url: null
+created_at: '2026-11-15'
+updated_at: '2026-12-01'
+is_playground: false
+is_comment: true
+---
+
+Multi-tier institutional platforms serve distinct roles — students, classroom teachers, school principals, and Ministry administrators — from a shared identity layer.
+
+### Enforcing Server-Side Authorization
+
+Never rely solely on hidden UI buttons for access control. Validate session claims inside every API route or server handler:
+
+```ts
+export function assertSchoolScope(user: SessionUser, requestedSchoolId: string) {
+  if (user.role === 'NATIONAL_ADMIN') return;
+  if (user.schoolId !== requestedSchoolId) {
+    throw new ForbiddenError('Cross-school access denied');
+  }
+}
+```
+
+Scoping queries by `schoolId` at the data-access layer prevents horizontal privilege escalation across schools.

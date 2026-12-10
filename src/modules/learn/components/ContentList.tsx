@@ -29,7 +29,7 @@ const ContentList = ({
 
   const [openAccordions, setOpenAccordions] = useState<string[]>(() => {
     const groupKeys = Object.keys(groupedContent);
-    return groupKeys.length === 1 ? [groupKeys[0]] : [];
+    return groupKeys.length >= 1 ? [groupKeys[0]] : [];
   });
 
   const toggleAccordion = (chapterId: string) => {

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import clsx from 'clsx';
 import Link from 'next/link';
 import { BsArrowRight as MoreIcon } from 'react-icons/bs';
 import { FaRegEye as ViewIcon } from 'react-icons/fa';
@@ -16,49 +16,61 @@ import { BlogItemProps } from '@/common/types/blog';
 
 interface BlogCardProps extends BlogItemProps {
   isExcerpt?: boolean;
+  view?: 'grid' | 'list';
 }
 
 const BlogCardNew = ({
-  id,
   title,
   featured_image_url,
   date,
   slug,
   content,
   excerpt,
-  total_views_count,
+  total_views_count = 0,
   tags_list,
   isExcerpt = true,
+  view = 'grid',
 }: BlogCardProps) => {
-  const readingTimeMinutes = calculateReadingTime(content?.rendered) ?? 0;
+  const readingTimeMinutes = calculateReadingTime(content?.rendered) || 3;
   const tagList = tags_list || [];
   const defaultImage = '/images/placeholder.png';
+  const isList = view === 'list';
 
   return (
-    <Link href={`/blog/${slug}?id=${id}`}>
-      <Card className='group flex h-full flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:border-neutral-300 hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700'>
-        {/* Image Section */}
-        <div className='relative aspect-[16/9] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-800'>
+    <Link href={`/blog/${slug}`} className='block h-full'>
+      <Card
+        className={clsx(
+          'group flex h-full overflow-hidden rounded-xl border border-neutral-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900/70 dark:hover:border-sky-700/70',
+          isList ? 'flex-col sm:flex-row' : 'flex-col',
+        )}
+      >
+        {/* Cover Image */}
+        <div
+          className={clsx(
+            'relative overflow-hidden bg-neutral-100 dark:bg-neutral-800',
+            isList
+              ? 'aspect-[16/9] w-full sm:aspect-auto sm:w-64 sm:flex-shrink-0 md:w-72'
+              : 'aspect-[16/9] w-full',
+          )}
+        >
           <Image
             src={featured_image_url || defaultImage}
-            alt={title?.rendered || 'Blog post'}
+            alt={title?.rendered || 'Article by Roth Samnang Visothipong'}
             fill
-            className='object-cover transition-transform duration-500 group-hover:scale-110'
-            priority
+            className='object-cover transition-transform duration-500 group-hover:scale-105'
           />
-          {/* Gradient overlay for tags */}
           {tagList.length > 0 && (
-            <div className='absolute left-0 top-0 flex flex-wrap gap-2 p-4'>
+            <div className='absolute left-3 top-3 flex flex-wrap gap-1.5'>
               {tagList.slice(0, 2).map((tag) => (
                 <span
                   key={tag?.term_id}
-                  className='rounded-md bg-white/90 px-2.5 py-1 text-xs font-medium text-neutral-700 backdrop-blur-sm dark:bg-neutral-900/90 dark:text-neutral-300'
+                  className='rounded-full bg-neutral-950/80 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-md'
                 >
-                  #{tag?.name.charAt(0).toUpperCase() + tag?.name.slice(1)}
+                  #{tag?.name}
                 </span>
               ))}
               {tagList.length > 2 && (
-                <span className='rounded-md bg-white/90 px-2.5 py-1 text-xs font-medium text-neutral-700 backdrop-blur-sm dark:bg-neutral-900/90 dark:text-neutral-300'>
+                <span className='rounded-full bg-neutral-950/70 px-2 py-0.5 text-[11px] font-medium text-neutral-200 backdrop-blur-md'>
                   +{tagList.length - 2}
                 </span>
               )}
@@ -66,46 +78,60 @@ const BlogCardNew = ({
           )}
         </div>
 
-        {/* Content Section */}
-        <div className='flex flex-1 flex-col p-5'>
-          {/* Title */}
-          <h3 className='mb-3 line-clamp-2 text-lg font-semibold leading-tight text-neutral-800 transition-colors group-hover:text-blue-600 dark:text-neutral-100 dark:group-hover:text-blue-400'>
-            {title?.rendered}
-          </h3>
-
-          {/* Excerpt */}
-          {isExcerpt && excerpt?.rendered && (
-            <p className='mb-4 line-clamp-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400'>
-              {formatExcerpt(excerpt.rendered)}
-            </p>
-          )}
-
-          {/* Metadata */}
-          <div className='mt-auto flex items-center justify-between border-t border-neutral-200 pt-4 dark:border-neutral-800'>
-            <div className='flex items-center gap-4 text-xs text-neutral-500 dark:text-neutral-400'>
-              <div className='flex items-center gap-1.5'>
-                <DateIcon size={14} className='text-neutral-400' />
-                <span>{formatDate(date)}</span>
-              </div>
-              <div className='flex items-center gap-1.5'>
-                <ClockIcon size={14} className='text-neutral-400' />
-                <span>{readingTimeMinutes} min</span>
-              </div>
-              <div className='flex items-center gap-1.5'>
-                <ViewIcon size={14} className='text-neutral-400' />
-                <span>{total_views_count.toLocaleString()}</span>
-              </div>
+        {/* Content */}
+        <div className='flex flex-1 flex-col justify-between p-5'>
+          <div className='space-y-2.5'>
+            <div className='flex flex-wrap items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400'>
+              <span className='flex items-center gap-1'>
+                <DateIcon size={14} />
+                {formatDate(date)}
+              </span>
+              <span>•</span>
+              <span className='flex items-center gap-1'>
+                <ClockIcon size={14} />
+                {readingTimeMinutes} min read
+              </span>
+              {total_views_count > 0 && (
+                <>
+                  <span>•</span>
+                  <span className='flex items-center gap-1'>
+                    <ViewIcon size={13} />
+                    {total_views_count.toLocaleString()}
+                  </span>
+                </>
+              )}
             </div>
 
-            {/* Read More Button */}
-            <motion.div
-              className='flex items-center gap-1 text-sm font-medium text-blue-600 dark:text-blue-400'
-              whileHover={{ x: 4 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-            >
-              <span>Read</span>
-              <MoreIcon size={16} />
-            </motion.div>
+            <h3 className='line-clamp-2 text-base font-semibold leading-snug text-neutral-800 transition-colors group-hover:text-sky-600 dark:text-neutral-100 dark:group-hover:text-sky-400 sm:text-lg'>
+              {title?.rendered}
+            </h3>
+
+            {isExcerpt && excerpt?.rendered && (
+              <p className='line-clamp-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400'>
+                {formatExcerpt(excerpt.rendered)}
+              </p>
+            )}
+          </div>
+
+          <div className='mt-4 flex items-center justify-between border-t border-neutral-100 pt-3.5 dark:border-neutral-800/80'>
+            <div className='flex items-center gap-2'>
+              <div className='relative h-5 w-5 overflow-hidden rounded-full border border-neutral-200 dark:border-neutral-700'>
+                <Image
+                  src='/images/pongpf.png'
+                  alt='Roth Samnang Visothipong'
+                  fill
+                  className='object-cover'
+                />
+              </div>
+              <span className='text-xs font-medium text-neutral-600 dark:text-neutral-400'>
+                Roth Visothipong
+              </span>
+            </div>
+
+            <span className='inline-flex items-center gap-1 text-xs font-semibold text-sky-600 transition-transform group-hover:translate-x-0.5 dark:text-sky-400'>
+              Read article
+              <MoreIcon size={14} />
+            </span>
           </div>
         </div>
       </Card>

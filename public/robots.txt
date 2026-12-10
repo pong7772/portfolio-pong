@@ -1,9 +1,11 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
 
 # Host
-Host: https://visothipongroth.vercel.app/
+Host: https://pongpofolio-s6n8.vercel.app
 
 # Sitemaps
-Sitemap: https://visothipongroth.vercel.app/sitemap.xml
+Sitemap: https://pongpofolio-s6n8.vercel.app/sitemap.xml

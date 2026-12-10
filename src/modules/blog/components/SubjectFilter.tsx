@@ -1,12 +1,12 @@
 import clsx from 'clsx';
-import { motion } from 'framer-motion';
 import { useRouter } from 'next/router';
 import {
   HiAcademicCap,
-  HiUser,
-  HiLightBulb,
   HiBookOpen,
   HiGlobeAlt,
+  HiLightBulb,
+  HiSparkles,
+  HiUser,
 } from 'react-icons/hi';
 
 interface SubjectFilterProps {
@@ -14,7 +14,7 @@ interface SubjectFilterProps {
   onSubjectSelect: (subject: string | null, tags?: string) => void;
 }
 
-interface Subject {
+export interface Subject {
   id: string;
   name: string;
   description: string;
@@ -23,46 +23,46 @@ interface Subject {
   color: string;
 }
 
-const subjects: Subject[] = [
-  {
-    id: 'internationalist',
-    name: 'The Internationalist',
-    description: 'International, PXL, Belgium',
-    tags: ['international', 'pxl', 'belgium'],
-    icon: <HiGlobeAlt size={20} />,
-    color: 'from-blue-500 to-indigo-600',
-  },
-  {
-    id: 'personal-development',
-    name: 'Personal & Professional Development',
-    description: 'Personal growth and career development',
-    tags: ['personal', 'development'],
-    icon: <HiUser size={20} />,
-    color: 'from-purple-500 to-pink-600',
-  },
-  {
-    id: 'about-myself',
-    name: 'About Myself',
-    description: 'My story, journey, and experiences',
-    tags: ['visothipong', 'រ័ត្ន សំណាងវិសុទ្ធិពង្ស', 'roth', 'pong'],
-    icon: <HiBookOpen size={20} />,
-    color: 'from-green-500 to-emerald-600',
-  },
-  {
-    id: 'ai-research',
-    name: 'AI Research Project',
-    description: 'AI, Education, Cambodia',
-    tags: ['ai', 'education', 'cambodia'],
-    icon: <HiLightBulb size={20} />,
-    color: 'from-orange-500 to-red-600',
-  },
+export const BLOG_SUBJECTS: Subject[] = [
   {
     id: 'moeys-edtech',
     name: 'MoEYS & SLP EdTech',
-    description: 'SLP EdTech (slp.fedrupp.org) & MoEYS systems',
+    description: 'SLP EdTech (slp.fedrupp.org) & national systems',
     tags: ['moeys', 'slp', 'edtech', 'geip', 'other'],
-    icon: <HiAcademicCap size={20} />,
-    color: 'from-teal-500 to-cyan-600',
+    icon: <HiAcademicCap size={17} />,
+    color: 'from-teal-600 to-sky-600',
+  },
+  {
+    id: 'ai-research',
+    name: 'AI & Education Research',
+    description: 'Adaptive learning, PISA & AI in classrooms',
+    tags: ['ai', 'education', 'cambodia'],
+    icon: <HiLightBulb size={17} />,
+    color: 'from-amber-500 to-orange-600',
+  },
+  {
+    id: 'personal-development',
+    name: 'Engineering & Leadership',
+    description: 'Architecture, pedagogy & career insights',
+    tags: ['personal', 'development', 'golang', 'flutter', 'nextjs'],
+    icon: <HiUser size={17} />,
+    color: 'from-violet-600 to-indigo-600',
+  },
+  {
+    id: 'internationalist',
+    name: 'The Internationalist',
+    description: 'Hogeschool PXL & European Digital Education',
+    tags: ['international', 'pxl', 'belgium'],
+    icon: <HiGlobeAlt size={17} />,
+    color: 'from-blue-600 to-indigo-600',
+  },
+  {
+    id: 'about-myself',
+    name: 'My Journey',
+    description: 'Stories & reflections by Visothipong',
+    tags: ['visothipong', 'រ័ត្ន សំណាងវិសុទ្ធិពង្ស', 'roth', 'pong'],
+    icon: <HiBookOpen size={17} />,
+    color: 'from-emerald-600 to-teal-600',
   },
 ];
 
@@ -72,20 +72,22 @@ const SubjectFilter = ({
 }: SubjectFilterProps) => {
   const router = useRouter();
 
+  const handleSelectAll = () => {
+    onSubjectSelect(null, undefined);
+    router.push(
+      {
+        pathname: '/blog',
+        query: router.query.search ? { search: router.query.search } : {},
+      },
+      undefined,
+      { shallow: true },
+    );
+  };
+
   const handleSubjectClick = (subject: Subject) => {
     if (selectedSubject === subject.id) {
-      // Deselect if already selected
-      onSubjectSelect(null, undefined);
-      router.push(
-        {
-          pathname: '/blog',
-          query: router.query.search ? { search: router.query.search } : {},
-        },
-        undefined,
-        { shallow: true },
-      );
+      handleSelectAll();
     } else {
-      // Select new subject
       onSubjectSelect(subject.id, subject.tags.join(','));
       router.push(
         {
@@ -102,95 +104,47 @@ const SubjectFilter = ({
     }
   };
 
-  const handleClearFilter = () => {
-    onSubjectSelect(null, undefined);
-    router.push(
-      {
-        pathname: '/blog',
-        query: router.query.search ? { search: router.query.search } : {},
-      },
-      undefined,
-      { shallow: true },
-    );
-  };
-
-  const selectedSubjectData = subjects.find((s) => s.id === selectedSubject);
-
   return (
-    <div className='space-y-3'>
+    <div className='space-y-2.5'>
       <div className='flex items-center justify-between'>
-        <h3 className='text-base font-semibold text-neutral-800 dark:text-neutral-200'>
-          Filter by Subject
-        </h3>
-        {selectedSubject && (
-          <button
-            onClick={handleClearFilter}
-            className='flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700'
-          >
-            Clear
-          </button>
-        )}
+        <span className='text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400'>
+          Browse by Topic Collection
+        </span>
       </div>
 
       <div className='flex flex-wrap gap-2'>
-        {subjects.map((subject, index) => {
+        <button
+          type='button'
+          onClick={handleSelectAll}
+          className={clsx(
+            'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm',
+            !selectedSubject
+              ? 'border-transparent bg-neutral-900 text-white shadow-sm dark:bg-white dark:text-neutral-900'
+              : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-700',
+          )}
+        >
+          <HiSparkles size={15} />
+          <span>All Topics</span>
+        </button>
+
+        {BLOG_SUBJECTS.map((subject) => {
           const isSelected = selectedSubject === subject.id;
           return (
-            <motion.button
+            <button
               key={subject.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.15, delay: index * 0.03 }}
+              type='button'
               onClick={() => handleSubjectClick(subject)}
+              title={subject.description}
               className={clsx(
-                'group relative flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 hover:scale-105',
+                'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm',
                 isSelected
-                  ? `border-transparent bg-gradient-to-r ${subject.color} text-white shadow-md`
+                  ? `border-transparent bg-gradient-to-r ${subject.color} text-white shadow-sm`
                   : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-700',
               )}
             >
-              <div
-                className={clsx(
-                  'flex-shrink-0',
-                  isSelected
-                    ? 'text-white'
-                    : 'text-neutral-600 dark:text-neutral-400',
-                )}
-              >
-                {subject.icon}
-              </div>
-              <span
-                className={clsx(
-                  'font-semibold',
-                  isSelected
-                    ? 'text-white'
-                    : 'text-neutral-800 dark:text-neutral-200',
-                )}
-              >
-                {subject.name}
-              </span>
-              {isSelected && (
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  className='ml-1 flex-shrink-0'
-                >
-                  <svg
-                    className='h-4 w-4 text-white'
-                    fill='none'
-                    viewBox='0 0 24 24'
-                    stroke='currentColor'
-                  >
-                    <path
-                      strokeLinecap='round'
-                      strokeLinejoin='round'
-                      strokeWidth={2.5}
-                      d='M5 13l4 4L19 7'
-                    />
-                  </svg>
-                </motion.div>
-              )}
-            </motion.button>
+              {subject.icon}
+              <span>{subject.name}</span>
+            </button>
           );
         })}
       </div>

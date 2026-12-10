@@ -327,6 +327,89 @@ const cvProjects = [
 <h3>Architecture &amp; Engineering Highlights</h3>
 <p>Designed and implemented a full-stack social community platform for software engineers featuring developer profiles, technical discussions, media sharing, and reactive feeds powered by <strong>Vue.js / Nuxt.js, Express.js, Prisma ORM, Firebase, and MongoDB</strong>.</p>`,
   },
+  {
+    title: 'SLP EdTech QR-Card & Single Sign-On (SSO) Identity Service',
+    slug: 'slp-qr-sso-identity-service',
+    description:
+      'Unified SSO and zero-email school QR-card authentication service powering instant student sign-in across 1,861 Cambodian secondary schools on slp.fedrupp.org.',
+    image: '/images/projects/slp-qr-sso.svg',
+    link_demo: SLP_WEB_URL,
+    link_github: null,
+    stacks: JSON.stringify([
+      'Go',
+      'NestJS',
+      'Flutter',
+      'Next.js',
+      'PostgreSQL',
+      'Docker',
+    ]),
+    is_show: true,
+    is_featured: false,
+    content: `<p><strong>Client / Organisation:</strong> Ministry of Education, Youth and Sport (MoEYS) — SLP EdTech v3.0 (<a href="${SLP_WEB_URL}" target="_blank" rel="noopener noreferrer">slp.fedrupp.org</a>)</p>
+<h3>Architecture &amp; Engineering Highlights</h3>
+<p>Designed and rolled out the unified Single Sign-On (SSO) and QR-card authentication service introduced in <strong>SLP EdTech v3.0 (November 2026)</strong>, solving student onboarding across 1,861 secondary schools where learners rarely use email accounts.</p>
+<ul>
+  <li><strong>Printable School QR Cards:</strong> Schools generate bulk student rosters free of charge and print QR sign-in badges that students scan via the Flutter Android/iOS app or web portal.</li>
+  <li><strong>Cross-System SSO:</strong> Seamless token exchange across <a href="${SLP_WEB_URL}" target="_blank" rel="noopener noreferrer">slp.fedrupp.org</a>, mobile apps, examination modules, and administrative dashboards, complete with compliant in-app account deletion.</li>
+</ul>`,
+  },
+  {
+    title: 'Teacher & Leadership Upgrading Management System (TUP & LUP)',
+    slug: 'moeys-tup-lup-training-system',
+    description:
+      'Training management system tracking professional development schedules, cohort progress, and certifications for Cambodia’s Teacher & Leadership Upgrading Programs.',
+    image: '/images/projects/tup-lup-tms.svg',
+    link_demo: FEDRUPP_URL,
+    link_github: null,
+    stacks: JSON.stringify([
+      'Next.js',
+      'TypeScript',
+      'NestJS',
+      'PostgreSQL',
+      'Docker',
+    ]),
+    is_show: true,
+    is_featured: false,
+    content: `<p><strong>Client / Organisation:</strong> Ministry of Education, Youth and Sport (MoEYS) &amp; Faculty of Education, RUPP (<a href="${FEDRUPP_URL}" target="_blank" rel="noopener noreferrer">fedrupp.org</a>)</p>
+<h3>Architecture &amp; Engineering Highlights</h3>
+<p>Developed digital training management workflows supporting Cambodia's <strong>Teacher Upgrading Program (TUP)</strong> and <strong>Leadership Upgrading Program (LUP)</strong>, linking educator HRMIS identifiers with training schedules, professional development credits, and certification records.</p>`,
+  },
+  {
+    title: 'Full-Stack E-Commerce Mobile & Cloud Platform',
+    slug: 'fullstack-ecommerce-react-native-aws',
+    description:
+      'Cross-platform mobile and web commerce application built with React Native, Redux, Next.js, AWS Amplify, and Amazon S3.',
+    image: '/images/projects/ecommerce-cloud.svg',
+    link_demo: null,
+    link_github: 'https://github.com/pong7772/ecommerceProject',
+    stacks: JSON.stringify(['React Native', 'Redux', 'Next.js', 'AWS']),
+    is_show: true,
+    is_featured: false,
+    content: `<p><strong>Client / Organisation:</strong> Mobile Engineering Training &amp; Open-Source Reference (<a href="https://github.com/pong7772/ecommerceProject" target="_blank" rel="noopener noreferrer">github.com/pong7772/ecommerceProject</a>)</p>
+<h3>Architecture &amp; Engineering Highlights</h3>
+<p>Architected a full-stack e-commerce platform combining a <strong>React Native + Redux</strong> mobile storefront with cloud authentication, catalog APIs, and media storage on <strong>AWS Amplify and Amazon S3</strong> — used both as a production reference and to train cohort students in mobile app development.</p>`,
+  },
+  {
+    title: 'Visothipong Portfolio, CMS & EdTech Learning Hub',
+    slug: 'visothipong-portfolio-cms',
+    description:
+      'Full-stack personal portfolio, custom rich-text blog & PPD document CMS, interactive CV, and developer learning hub built with Next.js 15, TypeScript, and Prisma Postgres.',
+    image: '/images/projects/portfolio-cms.svg',
+    link_demo: 'https://pongpofolio-s6n8.vercel.app',
+    link_github: 'https://github.com/pong7772/portfolio-pong',
+    stacks: JSON.stringify([
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Prisma',
+      'PostgreSQL',
+    ]),
+    is_show: true,
+    is_featured: false,
+    content: `<p><strong>Live Site:</strong> <a href="https://pongpofolio-s6n8.vercel.app" target="_blank" rel="noopener noreferrer">pongpofolio-s6n8.vercel.app</a> &nbsp;|&nbsp; <strong>Source:</strong> <a href="https://github.com/pong7772/portfolio-pong" target="_blank" rel="noopener noreferrer">github.com/pong7772/portfolio-pong</a></p>
+<h3>Architecture &amp; Engineering Highlights</h3>
+<p>Designed and engineered a full-stack personal platform featuring an authenticated Admin CMS for blogs, projects, stories, guestbook moderation, and PPD Google Drive PDF previews, alongside an MDX learning hub, visitor analytics, Telegram alerts, and Schema.org JSON-LD SEO.</p>`,
+  },
 ];
 
 const initialBlogs = [
@@ -550,6 +633,98 @@ const initialBlogs = [
 </ul>
 
 <p>Whether you are an educator, a fellow engineer, or an institution working on digital learning, school management systems, or AI in education — feel free to explore my <a href="/projects">Projects</a> or reach out via the <a href="/contact">Contact page</a>!</p>`,
+  },
+  {
+    title:
+      'Designing QR-Card Sign-In and Zero-Email School Onboarding for 1,861 Secondary Schools',
+    slug: 'qr-card-signin-school-onboarding-slp-edtech',
+    excerpt:
+      'How SLP EdTech v3.0 eliminated student login friction across Cambodia with school-provisioned accounts, printable QR sign-in cards, and cross-platform SSO.',
+    featured_image_url: '/images/blogs/qr-card-school-onboarding.svg',
+    status: 'publish',
+    is_featured: false,
+    tags: JSON.stringify(['moeys', 'slp', 'edtech', 'flutter', 'other']),
+    published_at: new Date('2026-12-03T08:30:00Z'),
+    content: `<p>Most consumer apps assume every user owns a private email inbox or can receive paid SMS OTP codes. In public secondary education across Cambodia, that assumption breaks down immediately — especially for Grade 7–9 students or shared school tablet labs. When we designed <strong>SLP EdTech v3.0 (November 2026)</strong> on <a href="${SLP_WEB_URL}" target="_blank" rel="noopener noreferrer">slp.fedrupp.org</a>, rethinking authentication became our highest-leverage UX upgrade.</p>
+
+<h3>How School-Led Provisioning &amp; QR Sign-In Work</h3>
+<ul>
+  <li><strong>Zero-Cost Bulk School Provisioning:</strong> Authorized school administrators create student accounts directly inside the school management portal, automatically linked to school and EMIS identifiers.</li>
+  <li><strong>2-Second QR-Card Authentication:</strong> Schools print durable student QR cards. Scanning the card in the <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer">Android</a> or <a href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer">iOS</a> app exchanges a cryptographically signed token for a secure session — with username/password login always available as a backup.</li>
+  <li><strong>Privacy &amp; Shared-Device Safety:</strong> We paired QR sign-in with single sign-on (SSO), fast account switching for shared classroom tablets, and self-service in-app account deletion.</li>
+</ul>`,
+  },
+  {
+    title:
+      'Integrating SCORM, xAPI, and H5P Interactive Learning Standards in Next.js & Flutter',
+    slug: 'integrating-scorm-xapi-h5p-flutter-nextjs',
+    excerpt:
+      'Engineering an interoperable courseware runtime on slp.fedrupp.org so interactive lessons work seamlessly across desktop browsers and mobile apps.',
+    featured_image_url: '/images/blogs/scorm-xapi-h5p-standards.svg',
+    status: 'publish',
+    is_featured: false,
+    tags: JSON.stringify([
+      'moeys',
+      'slp',
+      'edtech',
+      'nextjs',
+      'flutter',
+      'development',
+    ]),
+    published_at: new Date('2026-10-04T09:00:00Z'),
+    content: `<p>Curriculum teams invest thousands of hours crafting interactive simulations, science labs, and language exercises. By building first-class support for <strong>SCORM, xAPI (Experience API), and H5P</strong> into <a href="${SLP_WEB_URL}" target="_blank" rel="noopener noreferrer">slp.fedrupp.org</a> and the SLP EdTech mobile apps, we ensured content authored by MoEYS and partner educators runs everywhere without vendor lock-in.</p>
+
+<h3>Bridging Web Standards and Native Mobile</h3>
+<ul>
+  <li><strong>Unified Runtime Bridge:</strong> A lightweight JavaScript SCORM/xAPI adapter captures completion states, bookmarking, and granular Actor–Verb–Object events in both Next.js iframes and hardened Flutter WebViews.</li>
+  <li><strong>Granular Learning Telemetry:</strong> Instead of recording only a final percentage, xAPI statements capture hint usage, time spent per concept, and retry sequences — feeding teacher dashboards and adaptive remedial recommendations.</li>
+</ul>`,
+  },
+  {
+    title:
+      'Supporting Cambodia’s Teacher & Leadership Upgrading Programs (TUP & LUP) with Digital Systems',
+    slug: 'supporting-cambodia-tup-lup-teacher-upgrading',
+    excerpt:
+      'Designing teacher professional development tracking, training schedules, and HRMIS-linked certification systems with the Faculty of Education at RUPP.',
+    featured_image_url: '/images/blogs/tup-lup-teacher-upgrading.svg',
+    status: 'publish',
+    is_featured: false,
+    tags: JSON.stringify(['education', 'cambodia', 'moeys', 'personal']),
+    published_at: new Date('2026-07-24T08:15:00Z'),
+    content: `<p>Student learning platforms succeed only when teachers and school leaders are equally supported. At the <strong>Faculty of Education, Royal University of Phnom Penh (<a href="${FEDRUPP_URL}" target="_blank" rel="noopener noreferrer">fedrupp.org</a>)</strong>, Cambodia's <strong>Teacher Upgrading Program (TUP)</strong> and <strong>Leadership Upgrading Program (LUP)</strong> play a pivotal role in strengthening secondary school instruction and governance.</p>
+
+<h3>Digitizing the Educator Lifecycle</h3>
+<ul>
+  <li><strong>Training Schedules &amp; Cohort Tracking:</strong> Structured records for enrollment, module completion, practicum milestones, and continuing professional development.</li>
+  <li><strong>HRMIS Identifier Alignment:</strong> Linking teacher training and certification records to MoEYS HRMIS unique identifiers ensures institutional continuity as educators advance in their careers.</li>
+  <li><strong>Connecting Training to Classroom Practice:</strong> Educators apply digital pedagogy directly on <a href="${SLP_WEB_URL}" target="_blank" rel="noopener noreferrer">slp.fedrupp.org</a> using live student progress analytics and Model School Standard dashboards.</li>
+</ul>`,
+  },
+  {
+    title:
+      'Lessons from 16 Nationwide Workshops: Training Educators and Handing Over Government Systems',
+    slug: 'lessons-from-16-workshops-training-of-trainers-cambodia',
+    excerpt:
+      'Field reflections by Roth Samnang Visothipong on leading 16 Training-of-Trainers (ToT) workshops, writing technical documentation, and building capacity for MoEYS.',
+    featured_image_url: '/images/blogs/lessons-16-tot-workshops.svg',
+    status: 'publish',
+    is_featured: false,
+    tags: JSON.stringify([
+      'personal',
+      'development',
+      'visothipong',
+      'រ័ត្ន សំណាងវិសុទ្ធិពង្ស',
+      'cambodia',
+    ]),
+    published_at: new Date('2026-05-15T08:00:00Z'),
+    content: `<p>Shipping code to production is only half the job of a public-sector software lead. Over the course of the GEIP EdTech initiative, leading <strong>16 workshops</strong>, delivering <strong>Training of Trainers (ToT)</strong>, and training MoEYS technical teams taught me what makes digital transformation last long after a release deploy.</p>
+
+<h3>Three Principles of Sustainable System Handover</h3>
+<ul>
+  <li><strong>Documentation as a First-Class Deliverable:</strong> Architecture diagrams, API specifications, data dictionaries, deployment playbooks, and illustrated Khmer user guides turn complex microservices into transparent, operable systems.</li>
+  <li><strong>Watching Real Users in the Room:</strong> Observing principals and teachers onboard whole classrooms live during workshops directly inspired our simplified QR-card sign-in and cleaner school reporting views on <a href="${SLP_WEB_URL}" target="_blank" rel="noopener noreferrer">slp.fedrupp.org</a>.</li>
+  <li><strong>Capacity Building Over Dependency:</strong> Empowering government engineers and master trainers to operate, monitor, and teach the platform ensures lasting impact across all 1,861 schools.</li>
+</ul>`,
   },
 ];
 

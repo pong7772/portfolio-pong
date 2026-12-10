@@ -1,0 +1,36 @@
+---
+id: 2
+chapter_id: 1
+chapter_title: 'Chapter 1 : Rendering & Data Layer'
+title: 'Type-Safe Schemas with Prisma & PostgreSQL'
+category: 'Full-Stack Next.js, TypeScript & Prisma'
+language: 'Prisma'
+difficulty: 'Easy'
+source: null
+cover_url: '/images/learn/nextjs-fullstack.svg'
+source_url: null
+created_at: '2026-11-15'
+updated_at: '2026-12-01'
+is_playground: false
+is_comment: true
+---
+
+In serverless Next.js deployments (such as Vercel Functions), reuse a single `PrismaClient` instance across hot reloads in development and configure both pooled and direct URLs when using connection poolers:
+
+```ts
+import { PrismaClient } from '@prisma/client';
+
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+
+export const prisma =
+  globalForPrisma.prisma ??
+  new PrismaClient({
+    log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
+  });
+
+if (process.env.NODE_ENV !== 'production') {
+  globalForPrisma.prisma = prisma;
+}
+```
+
+Always run `prisma generate` before `next build` in CI/CD so generated TypeScript types stay 100% synchronized with `schema.prisma`.

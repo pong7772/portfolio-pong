@@ -1,0 +1,50 @@
+---
+id: 2
+chapter_id: 1
+chapter_title: 'Chapter 1 : Go Service Architecture'
+title: 'Structuring Clean HTTP Microservices in Go'
+category: 'Go (Golang) Microservices & High Concurrency'
+language: 'Go'
+difficulty: 'Medium'
+source: null
+cover_url: '/images/learn/golang-microservices.svg'
+source_url: null
+created_at: '2026-11-15'
+updated_at: '2026-12-01'
+is_playground: false
+is_comment: true
+---
+
+Explicit dependency injection and strict context timeouts keep Go microservices maintainable as teams grow.
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"net/http"
+	"time"
+)
+
+type ExamHandler struct {
+	repo ExamRepository
+}
+
+func (h *ExamHandler) GetActiveExam(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
+	defer cancel()
+
+	examID := r.PathValue("id")
+	exam, err := h.repo.FindByID(ctx, examID)
+	if err != nil {
+		http.Error(w, "exam not found", http.StatusNotFound)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(exam)
+}
+```
+
+Always configure `ReadHeaderTimeout`, `ReadTimeout`, `WriteTimeout`, and graceful `SIGTERM` shutdown on `&http.Server{}` so rolling container updates never drop in-flight requests.

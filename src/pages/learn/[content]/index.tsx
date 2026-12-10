@@ -6,6 +6,7 @@ import BackButton from '@/common/components/elements/BackButton';
 import Container from '@/common/components/elements/Container';
 import Loading from '@/common/components/elements/Loading';
 import PageHeading from '@/common/components/elements/PageHeading';
+import StructuredData from '@/common/components/elements/StructuredData';
 import { LEARN_CONTENTS } from '@/common/constant/learn';
 import { loadMdxFiles } from '@/common/libs/mdx';
 import { ContentProps, MdxFileContentProps } from '@/common/types/learn';
@@ -36,23 +37,37 @@ const LearnContentPage: NextPage<ContentPageProps> = ({
     (a, b) => a.frontMatter.id - b.frontMatter.id,
   );
 
-  const canonicalUrl = `https://aulianza.id/learn/${content?.slug}`;
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app';
+  const canonicalUrl = `${baseUrl}/learn/${content?.slug}`;
+  const ogImage = content?.image?.startsWith('http')
+    ? content.image
+    : `${baseUrl}${content?.image}`;
 
   return (
     <>
       <NextSeo
-        title={`Learn ${title} - Visothipong`}
+        title={`Learn ${title}`}
         description={description}
         canonical={canonicalUrl}
         openGraph={{
           url: canonicalUrl,
+          title: `Learn ${title} — Roth Samnang Visothipong`,
+          description,
           images: [
             {
-              url: content?.image,
+              url: ogImage,
+              width: 1200,
+              height: 675,
+              alt: title,
             },
           ],
-          siteName: 'Visothipong',
+          siteName: 'Roth Samnang Visothipong Portfolio',
         }}
+      />
+      <StructuredData
+        type='Course'
+        data={{ title, description, url: canonicalUrl }}
       />
       <Container data-aos='fade-up'>
         <BackButton url='/learn' />

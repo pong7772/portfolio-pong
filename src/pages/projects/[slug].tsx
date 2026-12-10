@@ -17,13 +17,13 @@ const ProjectsDetailPage: NextPage<ProjectsDetailPageProps> = ({ project }) => {
   const PAGE_DESCRIPTION = project?.description;
 
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app';
-  const canonicalUrl = `${baseUrl}/project/${project?.slug}`;
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app';
+  const canonicalUrl = `${baseUrl}/projects/${project?.slug}`;
 
   return (
     <>
       <NextSeo
-        title={`${project?.title} - Visothipong`}
+        title={project?.title}
         description={project?.description}
         canonical={canonicalUrl}
         openGraph={{
@@ -31,15 +31,17 @@ const ProjectsDetailPage: NextPage<ProjectsDetailPageProps> = ({ project }) => {
           article: {
             publishedTime: project?.updated_at.toString(),
             modifiedTime: project?.updated_at.toString(),
-            authors: ['Roth Visothipong'],
+            authors: ['Roth Samnang Visothipong'],
           },
           url: canonicalUrl,
-          title: `${project?.title} - Visothipong`,
+          title: `${project?.title} — Roth Samnang Visothipong`,
           description: project?.description,
           images: project?.image
             ? [
                 {
-                  url: project.image,
+                  url: project.image.startsWith('http')
+                    ? project.image
+                    : `${baseUrl}${project.image}`,
                   width: 1200,
                   height: 630,
                   alt: project?.title,
@@ -53,7 +55,7 @@ const ProjectsDetailPage: NextPage<ProjectsDetailPageProps> = ({ project }) => {
                   alt: project?.title,
                 },
               ],
-          siteName: 'Visothipong Portfolio',
+          siteName: 'Roth Samnang Visothipong Portfolio',
         }}
         twitter={{
           cardType: 'summary_large_image',

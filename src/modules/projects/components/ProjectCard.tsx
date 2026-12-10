@@ -25,57 +25,67 @@ const ProjectCard = ({
       demoHostname = '';
     }
   }
+
   let stacksArray: string[] = [];
   try {
     stacksArray = JSON.parse(stacks);
-  } catch (error) {
-    // If stacks is not valid JSON, try to split by comma
+  } catch {
     stacksArray = stacks ? stacks.split(',').map((s) => s.trim()) : [];
   }
 
   return (
-    <Link href={`/projects/${slug}`}>
-      <Card className='group relative cursor-pointer border border-neutral-200 dark:border-neutral-900 lg:hover:scale-[102%]'>
+    <Link href={`/projects/${slug}`} className='block h-full'>
+      <Card className='group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-neutral-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900/70 dark:hover:border-teal-700/70'>
         {is_featured && (
-          <div className='absolute right-0 top-0 z-[2] flex items-center gap-1 rounded-bl-xl rounded-tr-xl bg-lime-300 px-2 py-1 text-[13px] font-medium text-emerald-950'>
-            <PinIcon size={15} />
+          <div className='absolute right-0 top-0 z-[2] flex items-center gap-1 rounded-bl-xl rounded-tr-xl bg-lime-300 px-2.5 py-1 text-xs font-semibold text-emerald-950 shadow-sm'>
+            <PinIcon size={14} />
             <span>Featured</span>
           </div>
         )}
-        <div className='relative aspect-[16/9] w-full overflow-hidden rounded-t-xl'>
+
+        <div className='relative aspect-[16/9] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-800'>
           <Image
             src={image}
             fill
             alt={title}
-            className='object-cover object-left transition-transform duration-300 group-hover:scale-105'
-            priority
+            className='object-cover object-left transition-transform duration-500 group-hover:scale-105'
           />
-          <div className='absolute left-0 top-0 flex h-full w-full items-center justify-center gap-1 rounded-t-xl bg-black text-sm font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-80'>
-            <span>View Project</span>
+          <div className='absolute inset-0 flex items-center justify-center gap-1 bg-neutral-950/75 text-sm font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100'>
+            <span>View Case Study</span>
             <ViewIcon size={20} />
           </div>
         </div>
-        <div className='space-y-2 p-5'>
-          <div className='flex items-start justify-between gap-2'>
-            <div className='cursor-pointer text-lg font-medium text-neutral-700 transition-all duration-300 dark:text-neutral-300 dark:group-hover:text-teal-400 lg:group-hover:text-teal-600'>
+
+        <div className='flex flex-1 flex-col justify-between space-y-3 p-5'>
+          <div className='space-y-2'>
+            <h3 className='line-clamp-2 text-base font-semibold leading-snug text-neutral-800 transition-colors group-hover:text-teal-600 dark:text-neutral-100 dark:group-hover:text-teal-400 sm:text-lg'>
               {title}
-            </div>
+            </h3>
+
+            {demoHostname && (
+              <div>
+                <span className='inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'>
+                  <span className='h-1.5 w-1.5 rounded-full bg-teal-500' />
+                  {demoHostname}
+                </span>
+              </div>
+            )}
+
+            <p className='line-clamp-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400'>
+              {description}
+            </p>
           </div>
-          {demoHostname && (
-            <div>
-              <span className='inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'>
-                <span className='h-1.5 w-1.5 rounded-full bg-teal-500' />
-                {demoHostname}
-              </span>
-            </div>
-          )}
-          <p className='text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-400'>
-            {description}
-          </p>
-          <div className='flex flex-wrap items-center gap-3 pt-2'>
+
+          <div className='flex flex-wrap items-center gap-2.5 border-t border-neutral-100 pt-3.5 dark:border-neutral-800/80'>
             {stacksArray?.map((stack: string, index: number) => (
               <div key={index}>
-                <Tooltip title={stack}>{STACKS[stack]}</Tooltip>
+                <Tooltip title={stack}>
+                  {STACKS[stack] || (
+                    <span className='rounded bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300'>
+                      {stack}
+                    </span>
+                  )}
+                </Tooltip>
               </div>
             ))}
           </div>

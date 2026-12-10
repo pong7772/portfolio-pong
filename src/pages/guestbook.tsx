@@ -13,7 +13,7 @@ const PAGE_DESCRIPTION =
 
 const GuestBookPage: NextPage = () => {
   const canonicalUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app';
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app';
 
   return (
     <>

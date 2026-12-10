@@ -39,10 +39,10 @@ const StoryDetailPage: NextPage<StoryDetailPageProps> = ({ story }) => {
       <NextSeo
         title={`${story.title} - Visothipong`}
         description={story.description || 'Photo story by Roth Visothipong'}
-        canonical={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app'}/stories/${story.id}`}
+        canonical={`${process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app'}/stories/${story.id}`}
         openGraph={{
           type: 'article',
-          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://visothipongroth.vercel.app'}/stories/${story.id}`,
+          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app'}/stories/${story.id}`,
           title: `${story.title} - Visothipong`,
           description: story.description || 'Photo story by Roth Visothipong',
           images: [
