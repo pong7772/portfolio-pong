@@ -12,6 +12,10 @@ html {
   letter-spacing: 0.3px;
 }
 
+body {
+  overflow-x: clip;
+}
+
 input,
 textarea,
 button,

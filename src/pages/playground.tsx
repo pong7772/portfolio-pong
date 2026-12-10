@@ -11,7 +11,7 @@ const playground: NextPage = () => {
   return (
     <>
       <NextSeo title={`${PAGE_TITLE} - Visothipong`} />
-      <Container className='!mt-0 pt-20 md:pt-0' data-aos='fade-up'>
+      <Container data-aos='fade-up'>
         <Playground id='playground' isHeading />
       </Container>
     </>

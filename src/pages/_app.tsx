@@ -12,7 +12,6 @@ import 'tailwindcss/tailwind.css';
 import 'aos/dist/aos.css';
 import '@/common/styles/globals.css';
 
-import CommandPalette from '@/common/components/elements/CommandPalette';
 import Layout from '@/common/components/layouts';
 import { CommandPaletteProvider } from '@/common/context/CommandPaletteContext';
 import { MusicProvider, useMusic } from '@/common/context/MusicContext';
@@ -125,7 +124,6 @@ const AppContent = ({ Component, pageProps, router }: AppProps) => {
         }}
       />
       <Layout>
-        <CommandPalette />
         <ProgressBar />
         <Component {...pageProps} router={router} />
       </Layout>

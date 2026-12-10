@@ -10,83 +10,41 @@ interface ProfileHeaderProps {
   isScrolled?: boolean;
 }
 
-const ProfileHeader = ({
-  expandMenu,
-  imageSize,
-  isScrolled,
-}: ProfileHeaderProps) => {
+const ProfileHeader = ({ isScrolled }: ProfileHeaderProps) => {
   return (
-    <div
-      className={clsx(
-        'flex w-full flex-grow items-center gap-1.5 sm:gap-2 md:flex-col md:items-start md:gap-0.5 md:px-2',
-        expandMenu && 'flex-row !items-center gap-1.5 sm:gap-2',
-      )}
-    >
-      <div
+    <div className='flex min-w-0 flex-1 items-center gap-2.5 md:w-full md:flex-col md:items-start md:gap-1 md:px-2'>
+      <Link
+        href='/'
         className={clsx(
-          'flex-shrink-0',
-          expandMenu
-            ? 'h-4 w-4 sm:h-5 sm:w-5 md:h-7 md:w-7'
-            : isScrolled
-              ? 'md:h-13 md:w-13 h-7 w-7 sm:h-9 sm:w-9'
-              : 'h-[60px] w-[60px] sm:h-[80px] sm:w-[80px] md:h-[130px] md:w-[130px] lg:h-[150px] lg:w-[150px] xl:h-[170px] xl:w-[170px]',
+          'relative flex-shrink-0 overflow-hidden rounded-full border border-neutral-200 dark:border-neutral-700 md:rounded-xl',
+          isScrolled
+            ? 'h-9 w-9 sm:h-10 sm:w-10 md:h-14 md:w-14'
+            : 'h-9 w-9 sm:h-10 sm:w-10 md:h-[130px] md:w-[130px] lg:h-[150px] lg:w-[150px] xl:h-[170px] xl:w-[170px]',
         )}
       >
         <Image
           src='/images/pongpf.png'
-          alt='Visothipong'
-          width={expandMenu ? 18 : imageSize}
-          height={expandMenu ? 18 : imageSize}
-          rounded='rounded-lg'
-          className={clsx(
-            'h-full w-full object-cover transition-transform duration-300',
-            expandMenu
-              ? 'h-4 w-4 sm:h-5 sm:w-5 md:h-7 md:w-7'
-              : isScrolled
-                ? 'md:h-13 md:w-13 h-7 w-7 sm:h-9 sm:w-9'
-                : 'h-[60px] w-[60px] sm:h-[80px] sm:w-[80px] md:h-[130px] md:w-[130px] lg:h-[150px] lg:w-[150px] xl:h-[170px] xl:w-[170px]',
-            !expandMenu && 'hover:scale-105',
-          )}
-          priority={!expandMenu}
-          quality={100}
-          sizes={
-            expandMenu
-              ? '20px'
-              : isScrolled
-                ? '(max-width: 640px) 28px, (max-width: 768px) 36px, (max-width: 1024px) 52px'
-                : '(max-width: 640px) 60px, (max-width: 768px) 80px, (max-width: 1024px) 112px, (max-width: 1280px) 132px, 152px'
-          }
+          alt='Roth Samnang Visothipong'
+          fill
+          className='object-cover transition-transform duration-300 md:hover:scale-105'
+          priority
+          sizes='(max-width: 768px) 40px, (max-width: 1024px) 130px, 170px'
         />
-      </div>
-      <div className={expandMenu ? 'flex-1' : ''}>
-        <div
-          className={clsx(
-            'flex items-center gap-1 sm:gap-2',
-            expandMenu ? 'mt-0' : 'mt-1 md:mt-2 lg:mt-3',
-          )}
-        >
-          <Link href='/' passHref>
-            <h2
-              className={clsx(
-                'font-medium',
-                expandMenu
-                  ? 'text-[9px] sm:text-[10px] md:text-xs'
-                  : 'xs:text-sm text-[10px] sm:text-sm md:text-base lg:text-lg xl:text-xl',
-              )}
-            >
+      </Link>
+
+      <div className='min-w-0 flex-1 md:mt-2'>
+        <div className='flex items-center gap-1.5'>
+          <Link href='/' className='min-w-0'>
+            <h2 className='truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100 sm:text-base md:text-lg xl:text-xl'>
               Roth Visothipong
             </h2>
           </Link>
-          <VerifiedIcon size={expandMenu ? 8 : 14} className='text-blue-400' />
+          <VerifiedIcon
+            size={15}
+            className='flex-shrink-0 text-blue-500 dark:text-blue-400'
+          />
         </div>
-        <div
-          className={clsx(
-            'text-neutral-600 transition-all duration-300 hover:text-neutral-700 dark:text-neutral-500 dark:hover:text-neutral-400',
-            expandMenu
-              ? 'text-[7px] sm:text-[8px] md:text-[10px]'
-              : 'xs:text-xs hidden text-[9px] sm:text-xs md:text-[15px] lg:flex',
-          )}
-        >
+        <div className='truncate text-[11px] text-neutral-500 dark:text-neutral-400 sm:text-xs md:mt-0.5 md:text-sm'>
           @pong7772
         </div>
       </div>

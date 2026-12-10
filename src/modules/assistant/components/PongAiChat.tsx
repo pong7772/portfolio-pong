@@ -276,8 +276,8 @@ const PongAiChat = ({ mode = 'page', onNavigate }: PongAiChatProps) => {
       className={clsx(
         'flex flex-col overflow-hidden bg-white dark:bg-neutral-900',
         isWidget
-          ? 'h-[470px] sm:h-[510px]'
-          : 'h-[640px] rounded-2xl border border-neutral-200 shadow-sm dark:border-neutral-800 sm:h-[680px]',
+          ? 'h-[min(450px,70dvh)] sm:h-[510px]'
+          : 'h-[min(600px,74dvh)] rounded-2xl border border-neutral-200 shadow-sm dark:border-neutral-800 sm:h-[680px]',
       )}
     >
       {/* Top Assistant Sub-header (Page Mode or Status Bar) */}
@@ -515,7 +515,7 @@ const PongAiChat = ({ mode = 'page', onNavigate }: PongAiChatProps) => {
             onChange={(e) => setInput(e.target.value)}
             placeholder='Ask anything about Visothipong (EN / ខ្មែរ)...'
             aria-label='Ask anything about Visothipong'
-            className='flex-1 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2.5 text-xs text-neutral-900 placeholder-neutral-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder-neutral-500 dark:focus:border-indigo-500 sm:text-sm'
+            className='flex-1 rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2.5 text-base text-neutral-900 placeholder-neutral-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:placeholder-neutral-500 dark:focus:border-indigo-500 sm:text-sm'
           />
 
           {isBusy ? (

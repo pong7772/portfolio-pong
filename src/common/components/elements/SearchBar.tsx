@@ -12,23 +12,23 @@ const SearchBar: React.FC<SearchBarProps> = ({
   onClearSearch,
 }) => {
   return (
-    <div className='flex w-full items-center sm:w-auto '>
+    <div className='flex w-full items-center sm:w-auto'>
       <div className='relative w-full'>
         <SearchIcon
           size={18}
-          className='absolute left-3 top-1/2 -translate-y-1/2 transform text-gray-400'
+          className='absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400'
         />
         <input
           type='text'
-          placeholder='Search...'
-          className='w-full rounded-lg border-2 px-10 py-2  text-sm transition-all duration-300 dark:border-neutral-600'
+          placeholder='Filter items...'
+          className='w-full rounded-lg border border-neutral-300 bg-white py-2 pl-9 pr-9 text-base text-neutral-900 transition-colors focus:border-indigo-500 focus:outline-none dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 sm:text-sm'
           value={searchTerm}
           onChange={onSearchChange}
         />
         {searchTerm && (
           <ClearIcon
             size={20}
-            className='absolute right-3 top-1/2 -translate-y-1/2 transform cursor-pointer text-gray-400'
+            className='absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200'
             onClick={onClearSearch}
           />
         )}

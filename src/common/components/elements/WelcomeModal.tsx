@@ -56,7 +56,7 @@ const WelcomeModal = ({ onMusicChoice }: WelcomeModalProps) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', duration: 0.5 }}
-            className='relative z-[10000] w-[90%] max-w-md rounded-2xl border border-neutral-200 bg-white p-8 shadow-2xl dark:border-neutral-800 dark:bg-neutral-900'
+            className='relative z-[10000] w-[92%] max-w-md rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-800 dark:bg-neutral-900 sm:p-8'
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -78,24 +78,24 @@ const WelcomeModal = ({ onMusicChoice }: WelcomeModalProps) => {
                 >
                   👋
                 </motion.div>
-                <h2 className='text-2xl font-bold text-neutral-800 dark:text-neutral-200'>
+                <h2 className='text-xl font-bold text-neutral-800 dark:text-neutral-200 sm:text-2xl'>
                   Welcome to Visothipong&apos;s Portfolio!
                 </h2>
-                <p className='text-neutral-600 dark:text-neutral-400'>
+                <p className='text-sm text-neutral-600 dark:text-neutral-400 sm:text-base'>
                   I&apos;m excited to have you here. Would you like to enhance
                   your experience with background music?
                 </p>
               </div>
 
               {/* Choice Buttons */}
-              <div className='flex flex-col gap-3 sm:flex-row'>
+              <div className='flex flex-col gap-2.5 sm:flex-row sm:gap-3'>
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => handleChoice(true)}
-                  className='flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-4 font-semibold text-white shadow-lg transition-all hover:shadow-xl'
+                  className='flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 px-5 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl sm:px-6 sm:py-3.5 sm:text-base'
                 >
-                  <MusicIcon size={20} />
+                  <MusicIcon size={18} />
                   <span>Yes, Play Music</span>
                 </motion.button>
 
@@ -103,7 +103,7 @@ const WelcomeModal = ({ onMusicChoice }: WelcomeModalProps) => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => handleChoice(false)}
-                  className='flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-neutral-300 bg-white px-6 py-4 font-semibold text-neutral-700 transition-all hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700'
+                  className='flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-700 transition-all hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700 sm:px-6 sm:py-3.5 sm:text-base'
                 >
                   <span>No, Visit Quietly</span>
                 </motion.button>

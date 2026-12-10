@@ -1,5 +1,4 @@
-import styled from '@emotion/styled';
-import clsx from 'clsx';
+import { HiMenu, HiX } from 'react-icons/hi';
 
 interface MobileMenuButtonProps {
   expandMenu: boolean;
@@ -10,55 +9,17 @@ const MobileMenuButton = ({
   expandMenu,
   setExpandMenu,
 }: MobileMenuButtonProps) => {
-  const handleMenuToggle = () => {
-    setExpandMenu(!expandMenu);
-  };
-
-  const menuSpanData = [{ index: 1 }, { index: 2 }, { index: 3 }];
-
   return (
-    <StyledMenu className='flex lg:hidden' onClick={handleMenuToggle}>
-      {menuSpanData.map((item) => (
-        <StyledMenuSpan
-          key={item.index}
-          className={clsx(
-            'bg-neutral-950 dark:bg-neutral-100 ',
-            expandMenu && 'active',
-          )}
-        />
-      ))}
-    </StyledMenu>
+    <button
+      type='button'
+      onClick={() => setExpandMenu(!expandMenu)}
+      aria-label={expandMenu ? 'Close navigation menu' : 'Open navigation menu'}
+      aria-expanded={expandMenu}
+      className='flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-800 transition hover:bg-neutral-100 active:scale-95 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800 md:hidden'
+    >
+      {expandMenu ? <HiX size={20} /> : <HiMenu size={20} />}
+    </button>
   );
 };
 
 export default MobileMenuButton;
-
-const StyledMenu = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 21px;
-  width: 26px;
-  cursor: pointer;
-`;
-
-const StyledMenuSpan = styled.span`
-  width: 100%;
-  height: 3px;
-  transition: all 0.5s ease;
-  border-radius: 10px;
-
-  &.active:nth-of-type(1),
-  &.active:nth-of-type(3) {
-    transform-origin: left;
-  }
-  &.active:nth-of-type(1) {
-    transform: rotate(45deg);
-  }
-  &.active:nth-of-type(2) {
-    width: 0;
-  }
-  &.active:nth-of-type(3) {
-    transform: rotate(-45deg);
-  }
-`;

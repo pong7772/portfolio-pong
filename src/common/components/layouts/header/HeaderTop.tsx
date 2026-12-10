@@ -1,12 +1,9 @@
 import clsx from 'clsx';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useContext } from 'react';
-import { BiCommand as CommandIcon } from 'react-icons/bi';
 import { MdVerified as VerifiedIcon } from 'react-icons/md';
 
 import { MENU_ITEMS } from '@/common/constant/menu';
-import { CommandPaletteContext } from '@/common/context/CommandPaletteContext';
 import { useVisitorCount } from '@/common/hooks/useVisitorCount';
 
 import BackgroundAudioButton from '../../elements/BackgroundAudioButton';
@@ -16,7 +13,6 @@ import Tooltip from '../../elements/Tooltip';
 import Profile from '../../sidebar/Profile';
 
 const HeaderTop = () => {
-  const { setIsOpen } = useContext(CommandPaletteContext);
   const router = useRouter();
   const visitors = useVisitorCount();
 
@@ -86,15 +82,6 @@ const HeaderTop = () => {
               {visitors.toLocaleString()}
             </span>
           </div>
-          <button
-            type='button'
-            onClick={() => setIsOpen(true)}
-            aria-label='Open command palette'
-            className='flex items-center gap-1 rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1.5 text-xs text-neutral-600 transition hover:border-neutral-300 hover:text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-700'
-          >
-            <CommandIcon size={15} />
-            <span className='hidden lg:inline'>⌘K</span>
-          </button>
           <ThemeToggleButton />
           <BackgroundAudioButton />
         </div>

@@ -9,7 +9,7 @@ interface ContainerProps {
 const Container = ({ children, className = '', ...others }: ContainerProps) => {
   return (
     <div
-      className={`mb-10 mt-16 p-4 sm:mt-20 sm:p-6 md:mt-0 md:p-8 ${className} `}
+      className={`px-4 pb-24 pt-[74px] sm:px-6 sm:pt-[80px] md:mt-0 md:px-8 md:pb-12 md:pt-8 ${className}`}
       {...others}
     >
       {children}

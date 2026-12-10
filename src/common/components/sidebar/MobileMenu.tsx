@@ -3,21 +3,28 @@ import { FC } from 'react';
 
 import Navigation from './Navigation';
 
-const MobileMenu: FC = () => {
+interface MobileMenuProps {
+  visitors?: number;
+}
+
+const MobileMenu: FC<MobileMenuProps> = ({ visitors = 0 }) => {
   return (
     <motion.div
-      className='mb-4 mt-3 flex max-h-[calc(100vh-180px)] flex-col overflow-y-auto overflow-x-hidden sm:mb-6 sm:mt-4'
-      initial={{ opacity: 0, y: -10 }}
+      className='flex max-h-[calc(100dvh-96px)] flex-col overflow-y-auto overflow-x-hidden pb-2'
+      initial={{ opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
-      style={{
-        scrollbarWidth: 'thin',
-        scrollbarColor: 'rgba(155, 155, 155, 0.5) transparent',
-      }}
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
     >
-      <div className='-mx-1 px-1'>
-        <Navigation />
+      <Navigation />
+
+      <div className='mt-3 flex items-center justify-between rounded-xl border border-neutral-200/80 bg-neutral-50 px-3.5 py-2.5 text-xs dark:border-neutral-800 dark:bg-neutral-900'>
+        <span className='font-medium text-neutral-500 dark:text-neutral-400'>
+          Visitor Sessions
+        </span>
+        <span className='font-semibold text-neutral-900 dark:text-neutral-100'>
+          {visitors.toLocaleString()}
+        </span>
       </div>
     </motion.div>
   );

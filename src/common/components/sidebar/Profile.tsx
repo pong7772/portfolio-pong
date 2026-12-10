@@ -1,99 +1,100 @@
 import clsx from 'clsx';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
 import { MenuContext } from '@/common/context/MenuContext';
-import useIsMobile from '@/common/hooks/useIsMobile';
+import { useVisitorCount } from '@/common/hooks/useVisitorCount';
 
 import MobileMenu from './MobileMenu';
 import MobileMenuButton from './MobileMenuButton';
 import ProfileHeader from './ProfileHeader';
-import SearchBox from '../elements/SearchBox';
-import ThemeToggleButton from '../elements/ThemeToggleButton';
 import BackgroundAudioButton from '../elements/BackgroundAudioButton';
+import ThemeToggleButton from '../elements/ThemeToggleButton';
 
 interface ProfileProps {
   isScrolled?: boolean;
 }
 
 const Profile = ({ isScrolled = false }: ProfileProps) => {
-  const isMobile = useIsMobile();
-
-  const getImageSize = () => {
-    let size = isMobile ? 20 : 56;
-    if (!isMobile && isScrolled) {
-      size = 40; // Maintain minimum size when scrolled
-    }
-    return size;
-  };
-
+  const router = useRouter();
+  const visitors = useVisitorCount();
   const [expandMenu, setExpandMenu] = useState<boolean>(false);
 
   const hideNavbar = () => {
     setExpandMenu(false);
   };
 
+  // Close mobile menu automatically on route transition
+  useEffect(() => {
+    setExpandMenu(false);
+  }, [router.asPath]);
+
   useEffect(() => {
     if (expandMenu) {
       document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     }
-
     return () => {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     };
   }, [expandMenu]);
 
   return (
     <MenuContext.Provider value={{ hideNavbar }}>
+      {/* Mobile Backdrop Overlay */}
+      <AnimatePresence>
+        {expandMenu && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={hideNavbar}
+            className='fixed inset-0 z-30 bg-black/40 backdrop-blur-[2px] md:hidden'
+            aria-hidden='true'
+          />
+        )}
+      </AnimatePresence>
+
       <div
         className={clsx(
-          'fixed z-20 w-full bg-light p-2.5 shadow-sm dark:border-b dark:border-neutral-800 dark:bg-dark sm:p-3 md:relative md:border-none md:!bg-transparent md:p-0 md:shadow-none',
-          expandMenu && 'pb-0',
+          'fixed inset-x-0 top-0 z-40 w-full border-b border-neutral-200/80 bg-white/95 px-3.5 py-2.5 shadow-sm backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/95 sm:px-5 md:relative md:inset-auto md:z-10 md:border-none md:!bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none',
         )}
       >
-        <div className='flex items-center justify-between md:flex-col md:items-start md:space-y-3'>
+        <div className='flex items-center justify-between gap-2 md:flex-col md:items-start md:space-y-3'>
           <ProfileHeader
             expandMenu={expandMenu}
-            imageSize={getImageSize()}
+            imageSize={isScrolled ? 48 : 140}
             isScrolled={isScrolled}
           />
 
-          {isMobile && (
-            <div
-              className={clsx(
-                'flex items-center gap-2 sm:gap-2.5 md:hidden',
-                expandMenu &&
-                  'h-auto flex-col-reverse !items-end justify-between gap-2 pb-1 sm:gap-2.5',
-              )}
-            >
-              <BackgroundAudioButton />
-              <ThemeToggleButton />
-              <MobileMenuButton
-                expandMenu={expandMenu}
-                setExpandMenu={setExpandMenu}
-              />
-            </div>
-          )}
+          {/* Mobile Action Controls — always horizontal, clean & aligned */}
+          <div className='flex flex-shrink-0 items-center gap-2 md:hidden'>
+            <BackgroundAudioButton />
+            <ThemeToggleButton />
+            <MobileMenuButton
+              expandMenu={expandMenu}
+              setExpandMenu={setExpandMenu}
+            />
+          </div>
         </div>
 
-        {isMobile && (
-          <AnimatePresence>
-            {expandMenu && (
-              <motion.div
-                className='space-y-3 border-t border-neutral-200 pt-3 dark:border-neutral-800 sm:space-y-4 sm:pt-4'
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
-              >
-                <SearchBox />
-                <MobileMenu />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        )}
+        {/* Mobile Dropdown Drawer */}
+        <AnimatePresence>
+          {expandMenu && (
+            <motion.div
+              className='mt-2.5 border-t border-neutral-200/80 pt-3 dark:border-neutral-800 md:hidden'
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: 'easeInOut' }}
+            >
+              <MobileMenu visitors={visitors} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </MenuContext.Provider>
   );
