@@ -2,6 +2,9 @@
   "name": "aulianza.id",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -20,12 +23,14 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@ai-sdk/react": "^4.0.199",
     "@giscus/react": "^2.4.0",
     "@headlessui/react": "^1.7.19",
     "@mdx-js/loader": "^2.3.0",
     "@mdx-js/react": "^2.3.0",
     "@monaco-editor/react": "^4.7.0",
     "@prisma/client": "^4.16.2",
+    "ai": "^7.1.4",
     "aos": "^3.0.0-beta.6",
     "axios": "^1.11.0",
     "clsx": "^1.2.1",
@@ -68,6 +73,7 @@
     "usehooks-ts": "^2.16.0",
     "uuid": "^9.0.1",
     "yarn": "^1.22.22",
+    "zod": "^4.6.7",
     "zustand": "^4.5.7"
   },
   "devDependencies": {

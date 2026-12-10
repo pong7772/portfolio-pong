@@ -36,7 +36,7 @@ const Layout = ({ children }: LayoutProps) => {
     router.pathname.startsWith('/blog/') ||
     router.pathname.startsWith('/learn/');
 
-  const isShowChatButton = pageName !== 'guestbook';
+  const isShowChatButton = pageName !== 'guestbook' && pageName !== 'assistant';
 
   return (
     <>

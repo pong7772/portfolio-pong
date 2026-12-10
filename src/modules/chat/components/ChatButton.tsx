@@ -1,4 +1,4 @@
-import { PiChatCircleDotsBold as ChatIcon } from 'react-icons/pi';
+import { HiSparkles } from 'react-icons/hi';
 
 import useChatStore from '@/common/stores/useChatStore';
 
@@ -10,11 +10,14 @@ const ChatButton = () => {
   return (
     <>
       <button
+        type='button'
         onClick={toggleChat}
-        className='group fixed bottom-12 right-5 flex hidden items-center gap-1 rounded-full border border-neutral-600 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-neutral-600 to-neutral-500 p-2.5 text-white shadow-xl transition-all duration-300 hover:scale-[103%] group-hover:!px-4 dark:from-neutral-700 dark:to-neutral-800 lg:flex'
-        data-umami-event='Toggle Chat Widget'
+        aria-label='Ask Pong AI'
+        className='group fixed bottom-10 right-4 z-30 flex items-center gap-2 rounded-full border border-indigo-400/40 bg-gradient-to-r from-indigo-600 to-sky-600 px-3.5 py-2.5 text-xs font-semibold text-white shadow-xl transition-all duration-300 hover:scale-[1.03] hover:from-indigo-500 hover:to-sky-500 sm:bottom-12 sm:right-6 sm:px-4 sm:py-3 sm:text-sm'
+        data-umami-event='Toggle Pong AI Widget'
       >
-        <ChatIcon size={20} />
+        <HiSparkles className='h-4 w-4 animate-pulse text-amber-200 sm:h-5 sm:w-5' />
+        <span>Ask Pong AI</span>
       </button>
       <ChatWidget isOpen={isOpen} toggleChat={toggleChat} />
     </>

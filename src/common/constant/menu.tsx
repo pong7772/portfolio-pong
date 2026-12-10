@@ -16,6 +16,7 @@ import {
   FiRss as BlogIcon,
   FiUser as ProfileIcon,
 } from 'react-icons/fi';
+import { HiSparkles as AiAssistantIcon } from 'react-icons/hi';
 import { PiChatCircleDotsBold as ChatIcon } from 'react-icons/pi';
 import { SiJavascript } from 'react-icons/si';
 
@@ -108,6 +109,15 @@ export const MENU_ITEMS: MenuItemProps[] = [
 ];
 
 export const MENU_APPS: MenuItemProps[] = [
+  {
+    title: 'Ask Pong AI',
+    href: '/assistant',
+    icon: <AiAssistantIcon size={iconSize} className='text-indigo-500' />,
+    isShow: true,
+    isExternal: false,
+    eventName: 'Pages: Ask Pong AI',
+    type: 'Apps',
+  },
   {
     title: 'JS Playground',
     href: '/playground',

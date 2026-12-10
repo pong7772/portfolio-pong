@@ -7,6 +7,7 @@ import {
   FiFileText,
   FiFolder,
 } from 'react-icons/fi';
+import { HiSparkles } from 'react-icons/hi';
 
 import Card from '@/common/components/elements/Card';
 import Image from '@/common/components/elements/Image';
@@ -111,6 +112,13 @@ const Introduction = memo(({ stories = [] }: IntroductionProps) => {
           >
             <FiFileText size={15} />
             <span>About &amp; CV</span>
+          </Link>
+          <Link
+            href='/assistant'
+            className='inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 transition hover:border-indigo-300 hover:bg-indigo-100 dark:border-indigo-800/70 dark:bg-indigo-950/40 dark:text-indigo-300 sm:text-sm'
+          >
+            <HiSparkles size={15} />
+            <span>Ask Pong AI</span>
           </Link>
           <a
             href='https://slp.fedrupp.org'

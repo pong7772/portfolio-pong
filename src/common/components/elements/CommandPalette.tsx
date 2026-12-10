@@ -13,6 +13,7 @@ import { useDebounce } from 'usehooks-ts';
 
 import {
   EXTERNAL_LINKS,
+  MENU_APPS,
   MENU_ITEMS,
   SOCIAL_MEDIA,
 } from '@/common/constant/menu';
@@ -60,6 +61,13 @@ const CommandPalette = () => {
     {
       title: 'PAGES',
       children: MENU_ITEMS?.map((menu) => ({
+        ...menu,
+        closeOnSelect: true,
+      })),
+    },
+    {
+      title: 'APPS & AI',
+      children: MENU_APPS?.map((menu) => ({
         ...menu,
         closeOnSelect: true,
       })),
