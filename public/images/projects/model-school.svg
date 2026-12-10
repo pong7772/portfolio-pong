@@ -4,21 +4,29 @@
       <stop offset="0%" stop-color="#14532D"/>
       <stop offset="100%" stop-color="#16A34A"/>
     </linearGradient>
-    <radialGradient id="glow" cx="85%" cy="20%" r="60%">
-      <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.28"/>
+    <radialGradient id="glow1" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#86EFAC" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glow2" cx="18%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#86EFAC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <rect width="1200" height="675" fill="url(#glow)"/>
-  <circle cx="1060" cy="130" r="190" stroke="#86EFAC" stroke-opacity="0.16" stroke-width="2"/>
-  <circle cx="1060" cy="130" r="120" stroke="#86EFAC" stroke-opacity="0.22" stroke-width="2"/>
-  <rect x="76" y="76" width="1048" height="523" rx="28" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
-  <rect x="124" y="132" width="338" height="44" rx="22" fill="#86EFAC" fill-opacity="0.18" stroke="#86EFAC" stroke-opacity="0.5"/>
-  <text x="148" y="160" fill="#86EFAC" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="2">SCHOOL STANDARDS &amp; QA</text>
-  <text x="124" y="290" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="800">Model School Standard System</text>
-  <text x="124" y="352" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500">MoEYS · GEIP</text>
-  <line x1="124" y1="440" x2="1076" y2="440" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2"/>
-  <circle cx="140" cy="505" r="8" fill="#86EFAC"/>
-  <text x="164" y="514" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="600">School Assessment · Dashboards · Reporting</text>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  
+        <g transform="translate(600, 338)">
+          <circle cx="0" cy="0" r="185" fill="#86EFAC" fill-opacity="0.10" stroke="#86EFAC" stroke-opacity="0.28" stroke-width="2"/>
+          <rect x="-175" y="-115" width="350" height="230" rx="28" fill="#0B1220" fill-opacity="0.82" stroke="#86EFAC" stroke-opacity="0.6" stroke-width="3"/>
+          <path d="M0 -72 L122 -16 L0 40 L-122 -16 Z" fill="#86EFAC" fill-opacity="0.88"/>
+          <path d="M-68 16 V64 C-68 82 -36 96 0 96 C36 96 68 82 68 64 V16" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <line x1="108" y1="-10" x2="108" y2="62" stroke="#86EFAC" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="108" cy="68" r="7" fill="#86EFAC"/>
+        </g>
 </svg>

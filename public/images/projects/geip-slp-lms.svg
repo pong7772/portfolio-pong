@@ -4,21 +4,33 @@
       <stop offset="0%" stop-color="#3B0764"/>
       <stop offset="100%" stop-color="#7E22CE"/>
     </linearGradient>
-    <radialGradient id="glow" cx="85%" cy="20%" r="60%">
-      <stop offset="0%" stop-color="#D8B4FE" stop-opacity="0.28"/>
+    <radialGradient id="glow1" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#D8B4FE" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#D8B4FE" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glow2" cx="18%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#D8B4FE" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#D8B4FE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <rect width="1200" height="675" fill="url(#glow)"/>
-  <circle cx="1060" cy="130" r="190" stroke="#D8B4FE" stroke-opacity="0.16" stroke-width="2"/>
-  <circle cx="1060" cy="130" r="120" stroke="#D8B4FE" stroke-opacity="0.22" stroke-width="2"/>
-  <rect x="76" y="76" width="1048" height="523" rx="28" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
-  <rect x="124" y="132" width="310" height="44" rx="22" fill="#D8B4FE" fill-opacity="0.18" stroke="#D8B4FE" stroke-opacity="0.5"/>
-  <text x="148" y="160" fill="#D8B4FE" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="2">SELF-LEARNING &amp; LMS</text>
-  <text x="124" y="290" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="800">GEIP Self-Learning &amp; LMS</text>
-  <text x="124" y="352" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500">MoEYS · GEIP</text>
-  <line x1="124" y1="440" x2="1076" y2="440" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2"/>
-  <circle cx="140" cy="505" r="8" fill="#D8B4FE"/>
-  <text x="164" y="514" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="600">10 Secondary Subjects · SCORM / xAPI / H5P</text>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  
+        <g transform="translate(600, 338)">
+          <circle cx="0" cy="0" r="190" fill="#D8B4FE" fill-opacity="0.10" stroke="#D8B4FE" stroke-opacity="0.28" stroke-width="2"/>
+          <circle cx="0" cy="0" r="130" stroke="#D8B4FE" stroke-opacity="0.35" stroke-dasharray="10 8" stroke-width="2"/>
+          <polygon points="0,-105 91,-52 91,52 0,105 -91,52 -91,-52" fill="#0B1220" fill-opacity="0.86" stroke="#D8B4FE" stroke-width="3.5"/>
+          <path d="M0 -46 C8 -12 12 -8 46 0 C12 8 8 12 0 46 C-8 12 -12 8 -46 0 C-12 -8 -8 -12 0 -46 Z" fill="#D8B4FE"/>
+          <circle cx="0" cy="-148" r="14" fill="#0B1220" stroke="#D8B4FE" stroke-width="3"/>
+          <circle cx="132" cy="-74" r="14" fill="#0B1220" stroke="#D8B4FE" stroke-width="3"/>
+          <circle cx="132" cy="74" r="14" fill="#0B1220" stroke="#D8B4FE" stroke-width="3"/>
+          <circle cx="0" cy="148" r="14" fill="#0B1220" stroke="#D8B4FE" stroke-width="3"/>
+          <circle cx="-132" cy="74" r="14" fill="#0B1220" stroke="#D8B4FE" stroke-width="3"/>
+          <circle cx="-132" cy="-74" r="14" fill="#0B1220" stroke="#D8B4FE" stroke-width="3"/>
+        </g>
 </svg>

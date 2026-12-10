@@ -4,20 +4,50 @@
       <stop offset="0%" stop-color="#14532D"/>
       <stop offset="100%" stop-color="#16A34A"/>
     </linearGradient>
-    <radialGradient id="glow" cx="86%" cy="20%" r="58%">
-      <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.3"/>
+    <radialGradient id="glow1" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#86EFAC" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glow2" cx="18%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#86EFAC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <rect width="1200" height="675" fill="url(#glow)"/>
-  <circle cx="1060" cy="135" r="175" stroke="#86EFAC" stroke-opacity="0.18" stroke-width="2"/>
-  <rect x="72" y="72" width="1056" height="531" rx="28" fill="#000000" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
-  <rect x="120" y="128" width="300" height="44" rx="22" fill="#86EFAC" fill-opacity="0.18" stroke="#86EFAC" stroke-opacity="0.55"/>
-  <text x="144" y="156" fill="#86EFAC" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="2">ALGORITHMS &amp; LOGIC</text>
-  <text x="120" y="282" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800">JavaScript Problem Solving</text>
-  <text x="120" y="346" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="500">Step-by-Step Algorithmic Challenges &amp; Clean Patterns</text>
-  <line x1="120" y1="440" x2="1080" y2="440" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2"/>
-  <circle cx="136" cy="506" r="8" fill="#86EFAC"/>
-  <text x="160" y="515" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">6 Practical Coding Challenges · All Levels</text>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  
+        <g transform="translate(600, 338)">
+          <circle cx="0" cy="0" r="200" fill="#86EFAC" fill-opacity="0.08" stroke="#86EFAC" stroke-opacity="0.22" stroke-width="2"/>
+          <line x1="-140" y1="-80" x2="0" y2="0" stroke="#86EFAC" stroke-opacity="0.55" stroke-width="3"/>
+          <line x1="145" y1="-75" x2="0" y2="0" stroke="#86EFAC" stroke-opacity="0.55" stroke-width="3"/>
+          <line x1="-130" y1="95" x2="0" y2="0" stroke="#86EFAC" stroke-opacity="0.55" stroke-width="3"/>
+          <line x1="135" y1="95" x2="0" y2="0" stroke="#86EFAC" stroke-opacity="0.55" stroke-width="3"/>
+          <line x1="-140" y1="-80" x2="145" y2="-75" stroke="#86EFAC" stroke-opacity="0.25" stroke-dasharray="6 6" stroke-width="2"/>
+          <line x1="-130" y1="95" x2="135" y2="95" stroke="#86EFAC" stroke-opacity="0.25" stroke-dasharray="6 6" stroke-width="2"/>
+          <rect x="-64" y="-64" width="128" height="128" rx="28" fill="#0B1220" fill-opacity="0.9" stroke="#86EFAC" stroke-width="3.5"/>
+          <rect x="-36" y="-34" width="72" height="16" rx="6" fill="#86EFAC" fill-opacity="0.85"/>
+          <rect x="-36" y="-8" width="72" height="16" rx="6" fill="#86EFAC" fill-opacity="0.55"/>
+          <rect x="-36" y="18" width="72" height="16" rx="6" fill="#86EFAC" fill-opacity="0.35"/>
+          <g transform="translate(-140, -80)">
+            <circle cx="0" cy="0" r="36" fill="#0B1220" stroke="#86EFAC" stroke-width="3"/>
+            <circle cx="0" cy="0" r="12" fill="#86EFAC"/>
+          </g>
+          <g transform="translate(145, -75)">
+            <circle cx="0" cy="0" r="36" fill="#0B1220" stroke="#86EFAC" stroke-width="3"/>
+            <rect x="-12" y="-12" width="24" height="24" rx="6" fill="#86EFAC"/>
+          </g>
+          <g transform="translate(-130, 95)">
+            <circle cx="0" cy="0" r="36" fill="#0B1220" stroke="#86EFAC" stroke-width="3"/>
+            <path d="M-12 6 L0 -12 L12 6 Z" fill="#86EFAC"/>
+          </g>
+          <g transform="translate(135, 95)">
+            <circle cx="0" cy="0" r="36" fill="#0B1220" stroke="#86EFAC" stroke-width="3"/>
+            <path d="M-11 0 L-3 8 L13 -8" stroke="#86EFAC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
 </svg>

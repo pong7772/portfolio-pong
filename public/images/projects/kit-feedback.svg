@@ -4,21 +4,36 @@
       <stop offset="0%" stop-color="#1F2937"/>
       <stop offset="100%" stop-color="#059669"/>
     </linearGradient>
-    <radialGradient id="glow" cx="85%" cy="20%" r="60%">
-      <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.28"/>
+    <radialGradient id="glow1" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glow2" cx="18%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <rect width="1200" height="675" fill="url(#glow)"/>
-  <circle cx="1060" cy="130" r="190" stroke="#6EE7B7" stroke-opacity="0.16" stroke-width="2"/>
-  <circle cx="1060" cy="130" r="120" stroke="#6EE7B7" stroke-opacity="0.22" stroke-width="2"/>
-  <rect x="76" y="76" width="1048" height="523" rx="28" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
-  <rect x="124" y="132" width="408" height="44" rx="22" fill="#6EE7B7" fill-opacity="0.18" stroke="#6EE7B7" stroke-opacity="0.5"/>
-  <text x="148" y="160" fill="#6EE7B7" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="2">ACADEMIC FEEDBACK PLATFORM</text>
-  <text x="124" y="290" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="800">Student Feedback System</text>
-  <text x="124" y="352" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="500">Kirirom Institute of Technology (KIT)</text>
-  <line x1="124" y1="440" x2="1076" y2="440" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2"/>
-  <circle cx="140" cy="505" r="8" fill="#6EE7B7"/>
-  <text x="164" y="514" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="600">Next.js · Java Spring Boot · AWS</text>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  
+        <g transform="translate(600, 338)">
+          <rect x="-230" y="-145" width="460" height="290" rx="26" fill="#0B1220" fill-opacity="0.82" stroke="#6EE7B7" stroke-opacity="0.65" stroke-width="3"/>
+          <circle cx="-192" cy="-112" r="7" fill="#FB7185"/>
+          <circle cx="-170" cy="-112" r="7" fill="#FBBF24"/>
+          <circle cx="-148" cy="-112" r="7" fill="#34D399"/>
+          <line x1="-230" y1="-84" x2="230" y2="-84" stroke="#6EE7B7" stroke-opacity="0.25" stroke-width="2"/>
+          <rect x="-188" y="34" width="46" height="72" rx="10" fill="#6EE7B7" fill-opacity="0.35"/>
+          <rect x="-118" y="-6" width="46" height="112" rx="10" fill="#6EE7B7" fill-opacity="0.55"/>
+          <rect x="-48" y="-42" width="46" height="148" rx="10" fill="#6EE7B7" fill-opacity="0.78"/>
+          <rect x="22" y="-18" width="46" height="124" rx="10" fill="#6EE7B7" fill-opacity="0.60"/>
+          <rect x="92" y="-62" width="46" height="168" rx="10" fill="#6EE7B7"/>
+          <path d="M-165 20 L-95 -22 L-25 -54 L45 -30 L115 -74 L178 -92" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="115" cy="-74" r="7" fill="#FFFFFF"/>
+          <circle cx="178" cy="-92" r="8" fill="#6EE7B7"/>
+        </g>
 </svg>

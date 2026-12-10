@@ -4,20 +4,41 @@
       <stop offset="0%" stop-color="#431407"/>
       <stop offset="100%" stop-color="#EA580C"/>
     </linearGradient>
-    <radialGradient id="glow" cx="86%" cy="20%" r="58%">
-      <stop offset="0%" stop-color="#FDBA74" stop-opacity="0.3"/>
+    <radialGradient id="glow1" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#FDBA74" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#FDBA74" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glow2" cx="18%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#FDBA74" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FDBA74" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <rect width="1200" height="675" fill="url(#glow)"/>
-  <circle cx="1060" cy="135" r="175" stroke="#FDBA74" stroke-opacity="0.18" stroke-width="2"/>
-  <rect x="72" y="72" width="1056" height="531" rx="28" fill="#000000" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
-  <rect x="120" y="128" width="370" height="44" rx="22" fill="#FDBA74" fill-opacity="0.18" stroke="#FDBA74" stroke-opacity="0.55"/>
-  <text x="144" y="156" fill="#FDBA74" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="2">MOBILE &amp; CLOUD COMMERCE</text>
-  <text x="120" y="282" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800">Full-Stack E-Commerce Platform</text>
-  <text x="120" y="346" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="500">React Native · Redux · AWS Amplify &amp; S3</text>
-  <line x1="120" y1="440" x2="1080" y2="440" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2"/>
-  <circle cx="136" cy="506" r="8" fill="#FDBA74"/>
-  <text x="160" y="515" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Cross-Platform Mobile App &amp; Cloud Storage</text>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  
+        <g transform="translate(600, 338)">
+          <circle cx="0" cy="0" r="195" fill="#FDBA74" fill-opacity="0.10" stroke="#FDBA74" stroke-opacity="0.30" stroke-width="2"/>
+          <circle cx="0" cy="0" r="145" stroke="#FDBA74" stroke-opacity="0.22" stroke-dasharray="8 8" stroke-width="2"/>
+          <rect x="-82" y="-148" width="164" height="296" rx="28" fill="#0B1220" fill-opacity="0.82" stroke="#FDBA74" stroke-width="3"/>
+          <rect x="-66" y="-116" width="132" height="224" rx="14" fill="#FDBA74" fill-opacity="0.14"/>
+          <rect x="-48" y="-92" width="96" height="16" rx="8" fill="#FDBA74" fill-opacity="0.85"/>
+          <rect x="-48" y="-62" width="72" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.55"/>
+          <rect x="-48" y="-32" width="96" height="44" rx="10" fill="#FDBA74" fill-opacity="0.28" stroke="#FDBA74" stroke-opacity="0.6" stroke-width="1.5"/>
+          <rect x="-48" y="26" width="44" height="44" rx="10" fill="#FFFFFF" fill-opacity="0.18"/>
+          <rect x="4" y="26" width="44" height="44" rx="10" fill="#FDBA74" fill-opacity="0.45"/>
+          <circle cx="0" cy="128" r="8" fill="#FDBA74" fill-opacity="0.8"/>
+          <g transform="translate(125, -70)">
+            <rect x="-36" y="-36" width="72" height="72" rx="18" fill="#0B1220" fill-opacity="0.85" stroke="#FDBA74" stroke-width="2.5"/>
+            <path d="M-14 2 L-4 12 L16 -10" stroke="#FDBA74" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(-130, 60)">
+            <rect x="-42" y="-28" width="84" height="56" rx="16" fill="#0B1220" fill-opacity="0.85" stroke="#FDBA74" stroke-width="2"/>
+            <path d="M-22 8 L-8 -6 L6 4 L22 -12" stroke="#FDBA74" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
 </svg>

@@ -4,20 +4,31 @@
       <stop offset="0%" stop-color="#14532D"/>
       <stop offset="100%" stop-color="#16A34A"/>
     </linearGradient>
-    <radialGradient id="glow" cx="88%" cy="18%" r="55%">
-      <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.3"/>
+    <radialGradient id="glow1" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#86EFAC" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glow2" cx="18%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#86EFAC" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#86EFAC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <rect width="1200" height="675" fill="url(#glow)"/>
-  <path d="M980 75 L1125 220 M1030 75 L1125 170" stroke="#86EFAC" stroke-opacity="0.2" stroke-width="3"/>
-  <rect x="72" y="72" width="1056" height="531" rx="28" fill="#000000" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
-  <rect x="120" y="128" width="384" height="44" rx="22" fill="#86EFAC" fill-opacity="0.18" stroke="#86EFAC" stroke-opacity="0.55"/>
-  <text x="144" y="156" fill="#86EFAC" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="2">ENGINEERING ARCHITECTURE</text>
-  <text x="120" y="282" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800">Building Low-Bandwidth Khmer-First Platforms</text>
-  <text x="120" y="346" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="500">Why We Chose Flutter, Next.js, Go &amp; PostgreSQL</text>
-  <line x1="120" y1="440" x2="1080" y2="440" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2"/>
-  <circle cx="136" cy="506" r="8" fill="#86EFAC"/>
-  <text x="160" y="515" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Offline Sync · QR Sign-In · SSO · Docker</text>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow1)"/>
+  <rect width="1200" height="675" fill="url(#glow2)"/>
+  
+    <g transform="translate(600, 338)">
+      <rect x="-235" y="-145" width="470" height="290" rx="26" fill="#0B1220" fill-opacity="0.86" stroke="#86EFAC" stroke-opacity="0.65" stroke-width="3"/>
+      <circle cx="-195" cy="-110" r="7" fill="#FB7185"/>
+      <circle cx="-173" cy="-110" r="7" fill="#FBBF24"/>
+      <circle cx="-151" cy="-110" r="7" fill="#34D399"/>
+      <line x1="-235" y1="-82" x2="235" y2="-82" stroke="#86EFAC" stroke-opacity="0.24" stroke-width="2"/>
+      <path d="M-95 -18 L-145 24 L-95 66" stroke="#86EFAC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M95 -18 L145 24 L95 66" stroke="#86EFAC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <line x1="26" y1="-34" x2="-26" y2="82" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="9" stroke-linecap="round"/>
+    </g>
 </svg>
