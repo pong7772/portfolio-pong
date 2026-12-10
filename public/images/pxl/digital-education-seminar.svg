@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="50%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="board2" x1="310" y1="120" x2="890" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg2)"/>
+  <circle cx="220" cy="140" r="180" fill="#6366F1" fill-opacity="0.14"/>
+  <circle cx="980" cy="520" r="210" fill="#0EA5E9" fill-opacity="0.14"/>
+  <!-- Interactive Smartboard -->
+  <rect x="290" y="105" width="620" height="310" rx="22" fill="#0F172A" stroke="#818CF8" stroke-width="3"/>
+  <rect x="314" y="129" width="572" height="262" rx="14" fill="url(#board2)"/>
+  <!-- Pedagogical diagram nodes inside smartboard -->
+  <circle cx="445" cy="260" r="46" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="3"/>
+  <circle cx="600" cy="210" r="52" fill="#A78BFA" fill-opacity="0.28" stroke="#C4B5FD" stroke-width="3"/>
+  <circle cx="755" cy="260" r="46" fill="#34D399" fill-opacity="0.25" stroke="#34D399" stroke-width="3"/>
+  <path d="M488 244L550 224" stroke="#E0E7FF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M650 224L712 244" stroke="#E0E7FF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M485 282C555 330 645 330 715 282" stroke="#FBBF24" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <!-- Progress bars inside board -->
+  <rect x="360" y="345" width="140" height="10" rx="5" fill="#38BDF8" fill-opacity="0.7"/>
+  <rect x="530" y="345" width="140" height="10" rx="5" fill="#C4B5FD" fill-opacity="0.7"/>
+  <rect x="700" y="345" width="140" height="10" rx="5" fill="#34D399" fill-opacity="0.7"/>
+  <!-- Collaborative seminar pods below -->
+  <ellipse cx="330" cy="535" rx="135" ry="52" fill="#1E293B" stroke="#6366F1" stroke-width="2.5"/>
+  <ellipse cx="600" cy="555" rx="145" ry="55" fill="#1E293B" stroke="#38BDF8" stroke-width="2.5"/>
+  <ellipse cx="870" cy="535" rx="135" ry="52" fill="#1E293B" stroke="#34D399" stroke-width="2.5"/>
+  <!-- Student tablets on tables -->
+  <rect x="295" y="518" width="70" height="36" rx="6" fill="#312E81" stroke="#A5B4FC" stroke-width="2"/>
+  <rect x="562" y="536" width="76" height="38" rx="6" fill="#0C4A6E" stroke="#7DD3FC" stroke-width="2"/>
+  <rect x="835" y="518" width="70" height="36" rx="6" fill="#064E3B" stroke="#6EE7B7" stroke-width="2"/>
+</svg>

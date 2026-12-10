@@ -1,20 +1,26 @@
 import { NextSeo } from 'next-seo';
 
+import BackButton from '@/common/components/elements/BackButton';
 import Container from '@/common/components/elements/Container';
 import PageHeading from '@/common/components/elements/PageHeading';
 
-const PAGE_TITLE = 'Personal and Professional Development';
+const PAGE_TITLE = 'Coaching Session 1 — PPD Growth Portfolio';
 const PAGE_DESCRIPTION =
-  'Visothipong PPD Growth Portfolio - Preparation for Coaching Session 1';
+  'Visothipong PPD Growth Portfolio - Preparation for Coaching Session 1 at Hogeschool PXL (Executive Functions, 10 Basic Teacher Competences & GRROW Model).';
 
 const PersonalProfessionalDevelopment = () => {
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://pongpofolio-s6n8.vercel.app';
+
   return (
     <>
       <NextSeo
         title={`${PAGE_TITLE} - Visothipong`}
         description={PAGE_DESCRIPTION}
+        canonical={`${siteUrl}/pxl/personal-professional-development/session-1`}
       />
       <Container data-aos='fade-up'>
+        <BackButton url='/pxl/personal-professional-development' />
         <PageHeading title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
 
         <div className='mx-auto max-w-5xl'>

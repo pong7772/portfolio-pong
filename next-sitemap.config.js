@@ -52,17 +52,21 @@ module.exports = {
       // ignore fs errors
     }
 
-    // 2. Add all published Blogs & Projects from Prisma database
+    // 2. Add all published Blogs, Projects & PXL PPD reflections from Prisma database
     try {
       const { PrismaClient } = require('@prisma/client');
       const prisma = new PrismaClient();
-      const [blogs, projects] = await Promise.all([
+      const [blogs, projects, ppdPosts] = await Promise.all([
         prisma.blogs.findMany({
           where: { status: 'publish' },
           select: { slug: true, updated_at: true },
         }),
         prisma.projects.findMany({
           where: { is_show: true },
+          select: { slug: true, updated_at: true },
+        }),
+        prisma.ppd_posts.findMany({
+          where: { status: 'publish' },
           select: { slug: true, updated_at: true },
         }),
       ]);
@@ -82,6 +86,15 @@ module.exports = {
           changefreq: 'monthly',
           priority: 0.85,
           lastmod: p.updated_at ? p.updated_at.toISOString() : now,
+        });
+      }
+
+      for (const ppd of ppdPosts) {
+        result.push({
+          loc: `/pxl/personal-professional-development/${ppd.slug}`,
+          changefreq: 'monthly',
+          priority: 0.8,
+          lastmod: ppd.updated_at ? ppd.updated_at.toISOString() : now,
         });
       }
 

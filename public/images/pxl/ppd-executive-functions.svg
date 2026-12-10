@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg6)"/>
+  <!-- Radar / Competence Ring Geometry -->
+  <circle cx="600" cy="338" r="220" stroke="#6366F1" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="600" cy="338" r="160" stroke="#818CF8" stroke-opacity="0.3" stroke-width="2"/>
+  <circle cx="600" cy="338" r="100" stroke="#A5B4FC" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- 5-axis Executive Function Polygon -->
+  <polygon points="600,145 785,278 715,492 485,492 415,278" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="4"/>
+  <!-- Vertices -->
+  <circle cx="600" cy="145" r="14" fill="#38BDF8" stroke="#E0F2FE" stroke-width="3"/>
+  <circle cx="785" cy="278" r="14" fill="#818CF8" stroke="#E0E7FF" stroke-width="3"/>
+  <circle cx="715" cy="492" r="14" fill="#34D399" stroke="#D1FAE5" stroke-width="3"/>
+  <circle cx="485" cy="492" r="14" fill="#FBBF24" stroke="#FEF3C7" stroke-width="3"/>
+  <circle cx="415" cy="278" r="14" fill="#F472B6" stroke="#FCE7F3" stroke-width="3"/>
+  <!-- Center core -->
+  <circle cx="600" cy="338" r="24" fill="#EEF2FF"/>
+  <circle cx="600" cy="338" r="10" fill="#4F46E5"/>
+</svg>

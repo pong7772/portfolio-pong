@@ -120,16 +120,28 @@ const transformPPDPostToWordPressFormat = (
   const images = post.images ? JSON.parse(post.images) : [];
   const documents = post.documents ? JSON.parse(post.documents) : [];
 
+  const publishedIso =
+    post.published_at instanceof Date
+      ? post.published_at.toISOString()
+      : post.published_at ||
+        (post.created_at instanceof Date
+          ? post.created_at.toISOString()
+          : String(post.created_at || ''));
+  const modifiedIso =
+    post.updated_at instanceof Date
+      ? post.updated_at.toISOString()
+      : String(post.updated_at || publishedIso);
+
   return {
     id: post.id,
-    date: post.published_at || post.created_at,
-    date_gmt: post.published_at || post.created_at,
-    modified: post.updated_at,
-    modified_gmt: post.updated_at,
+    date: publishedIso,
+    date_gmt: publishedIso,
+    modified: modifiedIso,
+    modified_gmt: modifiedIso,
     slug: post.slug,
     status: post.status,
     type: 'ppd',
-    link: `/pxl/personal-professional-development/${post.slug}?id=${post.id}`,
+    link: `/pxl/personal-professional-development/${post.slug}`,
     title: {
       rendered: post.title,
     },
@@ -169,7 +181,7 @@ const transformPPDPostToWordPressFormat = (
     thumbnail_url: post.thumbnail_url || null,
     featured_image_url: post.featured_image_url || null,
     images: images,
-    documents: documents.length > 0 ? documents : undefined,
+    ...(documents.length > 0 ? { documents } : {}),
     youtube_video_url: post.youtube_video_url || null,
     total_views_count: views,
     guid: {

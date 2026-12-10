@@ -726,6 +726,212 @@ const initialBlogs = [
   <li><strong>Capacity Building Over Dependency:</strong> Empowering government engineers and master trainers to operate, monitor, and teach the platform ensures lasting impact across all 1,861 schools.</li>
 </ul>`,
   },
+  {
+    title:
+      'Five Months in Hasselt: Daily Life, Cycling Culture, and Studying Digital Education in Belgium',
+    slug: 'five-months-in-hasselt-life-and-digital-education-in-belgium',
+    excerpt:
+      'Personal reflections from my Feb – Jun 2025 international exchange semester at Hogeschool PXL in Hasselt, Belgium — adapting from tropical Phnom Penh to Flemish cycling life, seminar discussions, and working across two time zones.',
+    featured_image_url: '/images/blogs/life-and-study-hasselt-belgium.svg',
+    status: 'publish',
+    is_featured: false,
+    tags: JSON.stringify([
+      'international',
+      'pxl',
+      'belgium',
+      'education',
+      'visothipong',
+      'រ័ត្ន សំណាងវិសុទ្ធិពង្ស',
+    ]),
+    published_at: new Date('2025-06-24T09:00:00Z'),
+    content: `<p>Landing in Belgium in February 2025 felt like stepping into an entirely new rhythm of life. Leaving 34°C Phnom Penh for crisp winter mornings in <strong>Hasselt</strong> — the capital of Flanders’ Limburg province — kicked off five unforgettable months studying <strong>Digital Education</strong> at <strong>PXL University of Applied Sciences and Arts (Hogeschool PXL)</strong> as part of my Master of Education at the Royal University of Phnom Penh.</p>
+
+<h3>Two Wheels, Four Seasons, and a Compact Student City</h3>
+<p>In Hasselt, a bicycle is more than transport — it is daily independence. Within my first week, commuting along dedicated red cycle paths past brick townhouses and the Groene Boulevard became second nature. In February and March, that meant winter gloves and rain jackets; by May and June, daylight stretched past 9:30 PM under blooming green trees along the Albert Canal.</p>
+
+<h3>Inside PXL-Education Seminars</h3>
+<ul>
+  <li><strong>Lecturers as Coaches:</strong> Classes at PXL were flat, interactive, and practice-driven. Instead of memorizing slides, we debated instructional choices, tested digital tools against Universal Design for Learning (UDL), and reflected honestly through the GRROW coaching model.</li>
+  <li><strong>Two Time Zones in One Day:</strong> Because Cambodia is 5 to 6 hours ahead of Belgium, 7:00 AM in Hasselt was early afternoon in Phnom Penh. Reviewing <a href="${SLP_WEB_URL}" target="_blank" rel="noopener noreferrer">slp.fedrupp.org</a> releases over morning coffee before cycling to campus let me connect real software engineering decisions directly to afternoon pedagogy seminars.</li>
+  <li><strong>Community Beyond the Classroom:</strong> Campus lunches at PXL catering, casual football games, weekend train rides to Leuven, Ghent, Brussels, and Bruges, and friendships with Belgian and international peers taught me how openness and trust fuel great education.</li>
+</ul>`,
+  },
+  {
+    title:
+      'Comparative Digital Pedagogy: What Flemish Classrooms and Cambodian EdTech Can Learn From Each Other',
+    slug: 'comparative-digital-pedagogy-flanders-belgium-and-cambodia',
+    excerpt:
+      'Comparing classroom autonomy, Universal Design for Learning, and mobile-first scale between Hogeschool PXL in Flanders, Belgium and Cambodia’s 1,861-school SLP EdTech ecosystem.',
+    featured_image_url:
+      '/images/blogs/comparative-digital-pedagogy-belgium-cambodia.svg',
+    status: 'publish',
+    is_featured: false,
+    tags: JSON.stringify([
+      'international',
+      'pxl',
+      'belgium',
+      'edtech',
+      'slp',
+      'cambodia',
+    ]),
+    published_at: new Date('2025-07-10T09:00:00Z'),
+    content: `<p>Studying <strong>Digital Education at Hogeschool PXL</strong> in Belgium while helping architect Cambodia’s national self-learning platform (<a href="${SLP_WEB_URL}" target="_blank" rel="noopener noreferrer">slp.fedrupp.org</a>) gave me a front-row view of two very different educational ecosystems solving the same human challenge: helping teachers teach clearly and students learn deeply.</p>
+
+<h3>Where Flanders Excels: Pedagogical Trust &amp; Multimodal Clarity</h3>
+<p>In Belgian schools, technology rarely takes center stage for its own sake. Teachers enjoy strong professional autonomy and use structured routines — non-verbal signals, visual demonstrations, checks for understanding, and formative scaffolding — to keep cognitive load low for every student.</p>
+
+<h3>Where Cambodia Innovates: Mobile-First Scale &amp; Inclusive Reach</h3>
+<p>Across Cambodia’s 1,861 secondary schools, we cannot assume every learner sits behind a desktop laptop on fiber broadband. Necessity drove innovations like instant <strong>QR-card student sign-in</strong>, lightweight native Flutter apps (<a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer">Android</a> &amp; <a href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer">iOS</a>), and high-throughput Go microservices that stay responsive during nationwide exam hours.</p>
+
+<h3>Bringing Both Worlds Together in SLP EdTech v3.0</h3>
+<p>The richest insight from my exchange semester was realizing these strengths complement each other: combining Flemish Universal Design for Learning and self-regulated learning checkpoints with Cambodia’s resilient, mobile-first national platform architecture.</p>`,
+  },
+];
+
+const initialPPDPosts = [
+  {
+    title:
+      'Universal Design for Learning (UDL) at Hogeschool PXL: Designing Software That Teaches Every Learner',
+    slug: 'universal-design-for-learning-digital-pedagogy-pxl',
+    excerpt:
+      'How PXL-Education’s seminars on Universal Design for Learning reshaped my approach to Engagement, Representation, and Action & Expression inside SLP EdTech (slp.fedrupp.org).',
+    thumbnail_url: '/images/pxl/ppd-udl-inclusive-design.svg',
+    featured_image_url: '/images/pxl/ppd-udl-inclusive-design.svg',
+    status: 'publish',
+    is_featured: true,
+    tags: JSON.stringify([
+      'UDL',
+      'Digital Education',
+      'Hogeschool PXL',
+      'Pedagogy',
+      'SLP EdTech',
+    ]),
+    published_at: new Date('2025-03-18T10:00:00Z'),
+    content: `<p>Before arriving at <strong>Hogeschool PXL in Hasselt</strong>, my instincts when solving a learning bottleneck often started with software architecture: faster APIs, cleaner database queries, or smoother mobile caching. During our March seminars in <strong>Digital Education</strong>, exploring <strong>Universal Design for Learning (UDL)</strong> added a crucial second lens — <em>cognitive accessibility</em>.</p>
+
+<h3>Three UDL Pillars Seen Through an Engineer-Educator’s Eyes</h3>
+<ul>
+  <li><strong>Multiple Means of Engagement:</strong> Learners stay motivated when goals feel achievable and progress is visible without anxiety. At PXL, we examined how low-stakes formative checkpoints build confidence far better than single high-stakes tests.</li>
+  <li><strong>Multiple Means of Representation:</strong> Complex STEM concepts shouldn’t rely on dense walls of text alone. Pairing concise Khmer explanations with visual diagrams, worked examples, and interactive simulations helps diverse learners grasp abstract ideas.</li>
+  <li><strong>Multiple Means of Action &amp; Expression:</strong> Giving students immediate item-level feedback and varied practice formats turns passive reading into active self-testing.</li>
+</ul>
+
+<h3>Personal Growth Takeaway</h3>
+<p>Connecting Flemish UDL theory directly to <a href="${SLP_WEB_URL}" target="_blank" rel="noopener noreferrer">slp.fedrupp.org</a> helped me grow into the <strong>Innovator &amp; Researcher</strong> competence on the Flemish teacher framework: every UI screen is itself a pedagogical intervention.</p>`,
+  },
+  {
+    title:
+      'Inside Belgian Classrooms: How Non-Verbal Signals and Visual Scaffolding Transform Learning',
+    slug: 'inside-belgian-classrooms-visual-cues-and-autonomy',
+    excerpt:
+      'Reflections from observing live classroom teaching in Belgium — why calm non-verbal signals, "Mime & Model" demonstrations, and checking for understanding matter for both STEM labs and EdTech UX.',
+    thumbnail_url: '/images/pxl/flemish-classroom-observation.svg',
+    featured_image_url: '/images/pxl/flemish-classroom-observation.svg',
+    status: 'publish',
+    is_featured: true,
+    tags: JSON.stringify([
+      'Classroom Observation',
+      'Belgium',
+      'PPD Coaching',
+      'Instructional Clarity',
+    ]),
+    published_at: new Date('2025-04-22T10:00:00Z'),
+    content: `<p>One of the most humbling moments of my semester in Belgium happened not in a university lecture hall, but while sitting quietly at the back of a Belgian classroom observing daily teaching practice.</p>
+
+<h3>What Surprised Me Most</h3>
+<p>The teacher never raised her voice to regain control during transitions. Instead, she relied on a repeatable four-step rhythm:</p>
+<ol>
+  <li><strong>Calm Non-Verbal Signal:</strong> Raising one hand silently until every student mirrored the gesture within five seconds.</li>
+  <li><strong>Visual Demonstration (&ldquo;Mime &amp; Model&rdquo;):</strong> Holding up the exact workbook, pointing visually to the page, and modeling the first action before anyone moved.</li>
+  <li><strong>Check for Understanding:</strong> Asking two students to restate the task and page number in their own words.</li>
+  <li><strong>Timed &ldquo;Go&rdquo; Signal:</strong> Displaying a visual countdown timer on screen so students transitioned with clear focus.</li>
+</ol>
+
+<h3>Encountering Myself as an Educator</h3>
+<p>Reflecting afterward for <strong>PPD Coaching Session 2</strong>, a single quote stayed with me: <em>&ldquo;If students are confused, look first at the clarity of our instruction.&rdquo;</em> Whether leading a high school STEM lab or designing a first-time digital onboarding flow for Cambodian students, breaking transitions into unmistakable visual steps eliminates confusion before it starts.</p>`,
+  },
+  {
+    title:
+      'Executive Functions Across Two Time Zones: Studying at PXL While Supporting National EdTech',
+    slug: 'executive-functions-across-two-timezones-hasselt',
+    excerpt:
+      'Auditing Planning, Organization, Time Management, Working Memory, and Metacognition while balancing full-time M.Ed. seminars in Hasselt with MoEYS EdTech engineering in Phnom Penh.',
+    thumbnail_url: '/images/pxl/two-timezones-coding.svg',
+    featured_image_url: '/images/pxl/two-timezones-coding.svg',
+    status: 'publish',
+    is_featured: true,
+    tags: JSON.stringify([
+      'Executive Functions',
+      'Self-Regulation',
+      'Time Management',
+      'Hasselt',
+    ]),
+    published_at: new Date('2025-05-08T10:00:00Z'),
+    content: `<p>In <strong>PPD Coaching Session 1</strong> at Hogeschool PXL, we rated our own <strong>Executive Functions</strong> on a 7-point scale — Planning (6/7), Organization (6/7), Time Management (5/7), Working Memory (6/7), and Metacognition (5/7). Living 9,500 km away from Phnom Penh put every single one of those ratings to a real-world stress test.</p>
+
+<h3>The 7:00 AM CET ↔ 1:00 PM ICT Routine</h3>
+<p>Because Cambodia sits 5 to 6 hours ahead of Belgium, my mornings in Hasselt began with focused engineering check-ins, code reviews, and architecture notes for our team working afternoon hours in Phnom Penh. By 9:00 AM, I zipped up my jacket, unlocked my bicycle, and rode to PXL campus to switch completely into student and researcher mode.</p>
+
+<h3>Where I Grew Most: Time Management &amp; Metacognition</h3>
+<ul>
+  <li><strong>Clear Context Boundaries:</strong> Instead of letting chat notifications bleed into seminar discussions, writing structured async specifications each morning freed my mind to be 100% present in class.</li>
+  <li><strong>Honest Metacognitive Check-Ins:</strong> Weekly reflection journals helped me notice when perfectionism slowed down writing, teaching me to iterate in smaller, calmer milestones.</li>
+</ul>`,
+  },
+  {
+    title:
+      'Cycling Through Limburg’s Seasons: Reflections on Student Life and Community in Hasselt, Belgium',
+    slug: 'cycling-seasons-and-community-life-in-hasselt-belgium',
+    excerpt:
+      'From frosty February bike commutes to 9:30 PM golden spring evenings — how daily student life, campus lunches, football, and rail trips across Belgium shaped my international outlook.',
+    thumbnail_url: '/images/pxl/hasselt-campus-cycling.svg',
+    featured_image_url: '/images/pxl/hasselt-campus-cycling.svg',
+    status: 'publish',
+    is_featured: false,
+    tags: JSON.stringify([
+      'Life in Belgium',
+      'Hasselt',
+      'Cultural Participant',
+      'International Exchange',
+    ]),
+    published_at: new Date('2025-05-26T10:00:00Z'),
+    content: `<p>Competence #10 in the Flemish teacher framework is <strong>&ldquo;The Teacher as a Cultural Participant.&rdquo;</strong> Living in <strong>Hasselt</strong> from February to June 2025 showed me why personal growth and cultural curiosity belong right alongside technical and pedagogical training.</p>
+
+<h3>Everyday Moments I Still Carry With Me</h3>
+<ul>
+  <li><strong>Winter-to-Spring on Two Wheels:</strong> Learning to cycle everywhere — through chilly February drizzle and later beneath bright green spring canopies along Hasselt’s ring boulevard — taught patience, independence, and appreciation for human-scale city design.</li>
+  <li><strong>Table Conversations at PXL:</strong> Sharing affordable, warm meals at the PXL student restaurant with Belgian and fellow exchange classmates turned cultural differences into everyday curiosity.</li>
+  <li><strong>Exploring Belgium by Train:</strong> Weekend journeys through Leuven’s historic university libraries, Ghent’s canals, Brussels’ museums, and Bruges’ cobblestones deepened my appreciation for how Europe preserves heritage while investing deeply in public education.</li>
+</ul>`,
+  },
+  {
+    title:
+      'From the 10 Flemish Teacher Competences to Cambodia’s Model School Standard: Final PXL Synthesis',
+    slug: 'flemish-teacher-competences-to-cambodia-model-schools',
+    excerpt:
+      'Synthesizing five months of Digital Education and PPD coaching at Hogeschool PXL into concrete leadership and EdTech practices back at RUPP and MoEYS Cambodia.',
+    thumbnail_url: '/images/pxl/cambodia-belgium-bridge.svg',
+    featured_image_url: '/images/pxl/cambodia-belgium-bridge.svg',
+    status: 'publish',
+    is_featured: false,
+    tags: JSON.stringify([
+      'Flemish Competences',
+      'Model School Standard',
+      'Hogeschool PXL',
+      'RUPP',
+      'Cambodia',
+    ]),
+    published_at: new Date('2025-06-16T10:00:00Z'),
+    content: `<p>As my exchange semester at <strong>Hogeschool PXL</strong> wrapped up in June 2025, looking back across all <strong>10 Flemish Basic Competences</strong> revealed how much my identity had evolved — from a software engineer building tools <em>for</em> schools into an educator-engineer thinking <em>from inside</em> the classroom.</p>
+
+<h3>Four Concrete Commitments Brought Back to Cambodia</h3>
+<ol>
+  <li><strong>Supervisor of Learning:</strong> Embed clear visual scaffolding, formative feedback, and self-regulated learning loops into <a href="${SLP_WEB_URL}" target="_blank" rel="noopener noreferrer">SLP EdTech v3.0</a>.</li>
+  <li><strong>Organizer &amp; Communicator:</strong> Apply structured, step-by-step demonstrations and checks for understanding across our nationwide Training-of-Trainers (ToT) workshops.</li>
+  <li><strong>Innovator &amp; Researcher:</strong> Pair production telemetry with educational research at the Royal University of Phnom Penh (contributing to completing my M.Ed. with Grade A).</li>
+  <li><strong>Member of the Educational Community:</strong> Keep building bridges between Cambodian public-sector EdTech teams and international academic partners like Hogeschool PXL.</li>
+</ol>`,
+  },
 ];
 
 async function seedProjects() {
@@ -800,14 +1006,34 @@ async function seedBlogs() {
   }
 }
 
+async function seedPPDPosts() {
+  for (let i = 0; i < initialPPDPosts.length; i += 1) {
+    const post = initialPPDPosts[i];
+    const existing = await prisma.ppd_posts.findUnique({
+      where: { slug: post.slug },
+    });
+
+    if (!existing) {
+      await prisma.ppd_posts.create({
+        data: {
+          ...post,
+          created_at: post.published_at,
+          updated_at: post.published_at,
+        },
+      });
+    }
+  }
+}
+
 async function main() {
   await seedProjects();
   await seedBlogs();
+  await seedPPDPosts();
 }
 
 main()
   .then(async () => {
-    console.log('✅ Synced CV key projects and blog articles');
+    console.log('✅ Synced CV key projects, blog articles, and PXL PPD posts');
     await prisma.$disconnect();
     process.exit(0);
   })

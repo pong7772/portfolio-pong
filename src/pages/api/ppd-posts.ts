@@ -62,13 +62,25 @@ const transformPPDPostToWordPressFormat = (
   const images = post.images ? JSON.parse(post.images) : [];
   const documents = post.documents ? JSON.parse(post.documents) : [];
 
+  const publishedIso =
+    post.published_at instanceof Date
+      ? post.published_at.toISOString()
+      : post.published_at ||
+        (post.created_at instanceof Date
+          ? post.created_at.toISOString()
+          : String(post.created_at || ''));
+  const modifiedIso =
+    post.updated_at instanceof Date
+      ? post.updated_at.toISOString()
+      : String(post.updated_at || publishedIso);
+
   return {
     id: post.id,
-    date: post.published_at || post.created_at,
-    modified: post.updated_at,
+    date: publishedIso,
+    modified: modifiedIso,
     slug: post.slug,
     status: post.status,
-    link: `/pxl/personal-professional-development/${post.slug}?id=${post.id}`,
+    link: `/pxl/personal-professional-development/${post.slug}`,
     title: {
       rendered: post.title,
     },

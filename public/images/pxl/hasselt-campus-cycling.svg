@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="sun1" x1="880" y1="120" x2="880" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="canal1" x1="0" y1="510" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0369A1" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky1)"/>
+  <circle cx="910" cy="180" r="110" fill="url(#sun1)"/>
+  <circle cx="910" cy="180" r="165" stroke="#FBBF24" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="8 8"/>
+  <!-- Belgian stepped gable townhouses -->
+  <g opacity="0.92">
+    <path d="M130 480V290H155V265H180V240H220V265H245V290H270V480Z" fill="#9A3412"/>
+    <path d="M270 480V260H300V230H350V260H380V480Z" fill="#B45309"/>
+    <path d="M380 480V305H405V280H435V255H465V280H495V305H520V480Z" fill="#7C2D12"/>
+    <!-- Townhouse windows -->
+    <rect x="165" y="320" width="26" height="38" rx="4" fill="#FEF3C7" fill-opacity="0.85"/>
+    <rect x="208" y="320" width="26" height="38" rx="4" fill="#FEF3C7" fill-opacity="0.85"/>
+    <rect x="165" y="385" width="26" height="42" rx="4" fill="#FDE68A" fill-opacity="0.7"/>
+    <rect x="208" y="385" width="26" height="42" rx="4" fill="#FDE68A" fill-opacity="0.7"/>
+    <rect x="302" y="295" width="24" height="36" rx="4" fill="#FEF3C7" fill-opacity="0.85"/>
+    <rect x="338" y="295" width="24" height="36" rx="4" fill="#FEF3C7" fill-opacity="0.85"/>
+    <rect x="302" y="360" width="24" height="42" rx="4" fill="#FDE68A" fill-opacity="0.75"/>
+    <rect x="338" y="360" width="24" height="42" rx="4" fill="#FDE68A" fill-opacity="0.75"/>
+    <rect x="415" y="330" width="28" height="36" rx="4" fill="#FEF3C7" fill-opacity="0.85"/>
+    <rect x="458" y="330" width="28" height="36" rx="4" fill="#FEF3C7" fill-opacity="0.85"/>
+  </g>
+  <!-- Modern PXL glass campus pavilion -->
+  <g>
+    <rect x="565" y="250" width="380" height="230" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="2.5"/>
+    <rect x="590" y="280" width="95" height="175" rx="8" fill="#0EA5E9" fill-opacity="0.22" stroke="#7DD3FC" stroke-opacity="0.35"/>
+    <rect x="705" y="280" width="105" height="175" rx="8" fill="#38BDF8" fill-opacity="0.28" stroke="#7DD3FC" stroke-opacity="0.4"/>
+    <rect x="830" y="280" width="90" height="175" rx="8" fill="#0EA5E9" fill-opacity="0.22" stroke="#7DD3FC" stroke-opacity="0.35"/>
+    <line x1="565" y1="355" x2="945" y2="355" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+  </g>
+  <!-- Spring blossom trees along boulevard -->
+  <g>
+    <line x1="1020" y1="480" x2="1020" y2="395" stroke="#78350F" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="1020" cy="365" r="46" fill="#10B981" fill-opacity="0.75"/>
+    <circle cx="995" cy="380" r="30" fill="#34D399" fill-opacity="0.65"/>
+    <circle cx="1048" cy="380" r="30" fill="#6EE7B7" fill-opacity="0.55"/>
+  </g>
+  <!-- Promenade & bicycle lane -->
+  <rect x="0" y="480" width="1200" height="55" fill="#1E293B"/>
+  <line x1="0" y1="507" x2="1200" y2="507" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="3" stroke-dasharray="18 14"/>
+  <!-- Stylized geometric bicycle -->
+  <g transform="translate(520, 412)">
+    <circle cx="45" cy="68" r="28" stroke="#38BDF8" stroke-width="5" fill="#0F172A" fill-opacity="0.6"/>
+    <circle cx="145" cy="68" r="28" stroke="#38BDF8" stroke-width="5" fill="#0F172A" fill-opacity="0.6"/>
+    <path d="M45 68L82 32H132L95 68H45Z" stroke="#F8FAFC" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M132 32L145 68" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M124 20H142" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
+    <path d="M72 24H92" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- Canal water reflection -->
+  <rect x="0" y="535" width="1200" height="140" fill="url(#canal1)"/>
+  <line x1="140" y1="575" x2="360" y2="575" stroke="#BAE6FD" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <line x1="590" y1="600" x2="880" y2="600" stroke="#BAE6FD" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+  <line x1="420" y1="632" x2="710" y2="632" stroke="#FDE68A" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round"/>
+</svg>
