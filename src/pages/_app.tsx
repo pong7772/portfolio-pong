@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import { SessionProvider } from 'next-auth/react';
 import { DefaultSeo } from 'next-seo';
 import { ThemeProvider } from 'next-themes';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Toaster } from 'sonner';
 
 import 'tailwindcss/tailwind.css';
@@ -16,6 +16,7 @@ import CommandPalette from '@/common/components/elements/CommandPalette';
 import Layout from '@/common/components/layouts';
 import { CommandPaletteProvider } from '@/common/context/CommandPaletteContext';
 import { MusicProvider, useMusic } from '@/common/context/MusicContext';
+import { VISITOR_COUNT_EVENT } from '@/common/hooks/useVisitorCount';
 import { initFirebase } from '@/common/libs/firebaseClient';
 import {
   firaCode,
@@ -36,40 +37,81 @@ const WelcomeModal = dynamic(
   { ssr: false },
 );
 
+const getOrCreateVisitorId = (): string => {
+  if (typeof window === 'undefined') return '';
+  const STORAGE_KEY = 'pong_visitor_id';
+  try {
+    let vid = window.localStorage.getItem(STORAGE_KEY);
+    if (!vid) {
+      vid = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+      window.localStorage.setItem(STORAGE_KEY, vid);
+    }
+    return vid;
+  } catch {
+    return '';
+  }
+};
+
 const AppContent = ({ Component, pageProps, router }: AppProps) => {
   const { enable, disable } = useMusic();
   const routerInstance = useRouter();
+  const lastTrackedRef = useRef<{ path: string; ts: number }>({
+    path: '',
+    ts: 0,
+  });
 
-  // Track visitor on route change
+  // Track real page visits automatically on entry & route transitions (not clicks)
   useEffect(() => {
-    const handleRouteChange = (url: string) => {
-      // Don't track API routes or dashboard routes
-      if (url.startsWith('/api') || url.startsWith('/dashboard')) {
+    const trackVisit = async (rawUrl: string) => {
+      const cleanPath = (rawUrl || '/').split('#')[0];
+      if (
+        cleanPath.startsWith('/api') ||
+        cleanPath.startsWith('/dashboard') ||
+        cleanPath.startsWith('/_next')
+      ) {
         return;
       }
 
-      // Log visitor (non-blocking)
-      fetch('/api/visitors/log', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ path: url }),
-      }).catch((err) => {
-        console.error('Failed to log visitor:', err);
-      });
+      const now = Date.now();
+      if (
+        lastTrackedRef.current.path === cleanPath &&
+        now - lastTrackedRef.current.ts < 10_000
+      ) {
+        return;
+      }
+      lastTrackedRef.current = { path: cleanPath, ts: now };
+
+      try {
+        const res = await fetch('/api/visitors/log', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            path: cleanPath,
+            referrer: typeof document !== 'undefined' ? document.referrer : '',
+            visitorId: getOrCreateVisitorId(),
+          }),
+        });
+        const data = await res.json().catch(() => null);
+        if (typeof data?.count === 'number') {
+          window.dispatchEvent(
+            new CustomEvent(VISITOR_COUNT_EVENT, { detail: data.count }),
+          );
+        }
+      } catch {
+        // Ignore non-critical tracking errors
+      }
     };
 
-    // Track initial page load
-    handleRouteChange(routerInstance.asPath);
+    void trackVisit(routerInstance.asPath);
 
-    // Track route changes
-    routerInstance.events.on('routeChangeComplete', handleRouteChange);
-
+    routerInstance.events.on('routeChangeComplete', trackVisit);
     return () => {
-      routerInstance.events.off('routeChangeComplete', handleRouteChange);
+      routerInstance.events.off('routeChangeComplete', trackVisit);
     };
-  }, [routerInstance]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [routerInstance.events]);
 
   return (
     <>

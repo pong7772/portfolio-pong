@@ -12,7 +12,7 @@ export default async function handler(
       const limitNum = Math.min(parseInt(String(limit), 10) || 50, 200);
       const offsetNum = parseInt(String(offset), 10) || 0;
 
-      const [visitors, total] = await Promise.all([
+      const [visitors, total, distinctIps, siteCounter] = await Promise.all([
         prisma.visitors.findMany({
           orderBy: {
             created_at: 'desc',
@@ -21,6 +21,16 @@ export default async function handler(
           skip: offsetNum,
         }),
         prisma.visitors.count(),
+        prisma.visitors
+          .groupBy({
+            by: ['ip'],
+            where: { ip: { not: null } },
+          })
+          .catch(() => []),
+        prisma.contentmeta.findUnique({
+          where: { slug: 'site_total_visitors' },
+          select: { views: true },
+        }),
       ]);
 
       const data = visitors.map((visitor) => ({
@@ -57,6 +67,8 @@ export default async function handler(
 
       const stats = {
         total,
+        unique_visitors: distinctIps.length,
+        site_visitors: Math.max(siteCounter?.views ?? 0, distinctIps.length),
         unique_countries: uniqueCountries.length,
         top_countries: uniqueCountries
           .sort((a, b) => b._count.country - a._count.country)

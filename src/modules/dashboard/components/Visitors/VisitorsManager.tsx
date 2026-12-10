@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { FaTelegramPlane as TelegramIcon } from 'react-icons/fa';
 import { FiGlobe as GlobeIcon } from 'react-icons/fi';
+import { toast } from 'sonner';
 import useSWR from 'swr';
 
-import Breakline from '@/common/components/elements/Breakline';
 import SectionHeading from '@/common/components/elements/SectionHeading';
 
 interface Visitor {
@@ -19,6 +20,8 @@ interface VisitorsResponse {
   data: Visitor[];
   stats: {
     total: number;
+    unique_visitors?: number;
+    site_visitors?: number;
     unique_countries: number;
     top_countries: Array<{ country: string; count: number }>;
   };
@@ -27,6 +30,13 @@ interface VisitorsResponse {
     limit: number;
     offset: number;
   };
+}
+
+interface TelegramStatusResponse {
+  status: boolean;
+  configured: boolean;
+  hasBotToken: boolean;
+  hasChatId: boolean;
 }
 
 const fetcher = async (url: string) => {
@@ -43,21 +53,40 @@ const fetcher = async (url: string) => {
 
 const VisitorsManager = () => {
   const [limit] = useState(50);
-  const { data, error, mutate } = useSWR<VisitorsResponse>(
+  const [testingTelegram, setTestingTelegram] = useState(false);
+
+  const { data, error } = useSWR<VisitorsResponse>(
     `/api/admin/visitors?limit=${limit}`,
     fetcher,
     {
-      refreshInterval: 60000, // Refresh every minute
-      onErrorRetry: (error, key, config, revalidate, { retryCount }) => {
-        // Don't retry on 4xx errors
-        if (error.status === 404 || error.status === 403) return;
-        // Retry up to 3 times
-        if (retryCount >= 3) return;
-        // Retry after 5 seconds
-        setTimeout(() => revalidate({ retryCount }), 5000);
-      },
+      refreshInterval: 60000,
     },
   );
+
+  const { data: telegramStatus } = useSWR<TelegramStatusResponse>(
+    '/api/admin/telegram-test',
+    (url: string) => fetch(url).then((r) => r.json()),
+  );
+
+  const handleSendTestAlert = async () => {
+    setTestingTelegram(true);
+    try {
+      const res = await fetch('/api/admin/telegram-test', { method: 'POST' });
+      const result = await res.json();
+      if (res.ok && result.success) {
+        toast.success('Test alert delivered to your Telegram!');
+      } else {
+        toast.error(
+          result.error ||
+            'Failed to send Telegram alert. Check TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.',
+        );
+      }
+    } catch {
+      toast.error('Network error while testing Telegram alert.');
+    } finally {
+      setTestingTelegram(false);
+    }
+  };
 
   const getCountryFlag = (countryCode: string | null): string => {
     if (!countryCode || countryCode.length !== 2) return '🌍';
@@ -75,19 +104,71 @@ const VisitorsManager = () => {
   return (
     <section className='space-y-6'>
       <SectionHeading
-        title='Visitor Tracking'
+        title='Visitor Tracking & Telegram Alerts'
         icon={<GlobeIcon className='mr-2' />}
       />
 
+      {/* Telegram Alert Status & 1-Click Test Card */}
+      <div className='flex flex-col justify-between gap-4 rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:flex-row sm:items-center'>
+        <div className='flex items-start gap-3'>
+          <div className='flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 dark:bg-sky-950/50 dark:text-sky-400'>
+            <TelegramIcon className='h-5 w-5' />
+          </div>
+          <div>
+            <div className='flex flex-wrap items-center gap-2'>
+              <h3 className='text-sm font-semibold text-neutral-900 dark:text-neutral-100'>
+                Telegram Bot Alert Integration
+              </h3>
+              {telegramStatus?.configured ? (
+                <span className='rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'>
+                  Configured
+                </span>
+              ) : (
+                <span className='rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300'>
+                  Env Vars Needed
+                </span>
+              )}
+            </div>
+            <p className='mt-1 text-xs text-neutral-600 dark:text-neutral-400'>
+              {telegramStatus?.configured
+                ? 'Awaited serverless notifications active for new visitor sessions, Contact messages, Comments, and Guestbook.'
+                : 'Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel Environment Variables (and local .env) to receive live alerts.'}
+            </p>
+          </div>
+        </div>
+
+        <button
+          type='button'
+          onClick={handleSendTestAlert}
+          disabled={testingTelegram}
+          className='inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-50'
+        >
+          <TelegramIcon className='h-3.5 w-3.5' />
+          <span>{testingTelegram ? 'Sending...' : 'Send Test Alert'}</span>
+        </button>
+      </div>
+
       {/* Stats */}
       {data?.stats && (
-        <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+          <div className='rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900'>
+            <div className='text-2xl font-bold text-neutral-800 dark:text-neutral-200'>
+              {(
+                data.stats.site_visitors ??
+                data.stats.unique_visitors ??
+                0
+              ).toLocaleString()}
+            </div>
+            <div className='text-sm text-neutral-600 dark:text-neutral-400'>
+              Visitor Sessions
+            </div>
+          </div>
           <div className='rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900'>
             <div className='text-2xl font-bold text-neutral-800 dark:text-neutral-200'>
               {(data.stats.total || 0).toLocaleString()}
             </div>
             <div className='text-sm text-neutral-600 dark:text-neutral-400'>
-              Total Visits
+              Total Pageviews
             </div>
           </div>
           <div className='rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900'>

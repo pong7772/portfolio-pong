@@ -48,14 +48,12 @@ export default async function handler(
       },
     });
 
-    // Send Telegram notification (non-blocking)
-    notifyNewContact(
+    // Await Telegram notification so serverless runtime delivers before freezing
+    await notifyNewContact(
       formData.name.trim(),
       formData.email.trim(),
       formData.message.trim(),
-    ).catch((err) => {
-      console.error('Failed to send Telegram notification:', err);
-    });
+    );
 
     return res.status(200).json({
       status: 200,

@@ -1,6 +1,7 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 
 import prisma from '@/common/libs/prisma';
+import { notifyNewGuestbook } from '@/services/telegram';
 
 export default async function handler(
   req: NextApiRequest,
@@ -74,6 +75,8 @@ export default async function handler(
           is_show: true,
         },
       });
+
+      await notifyNewGuestbook(name.trim(), email.trim(), message.trim());
 
       return res.status(201).json({
         id: entry.id.toString(),

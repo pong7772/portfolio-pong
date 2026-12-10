@@ -86,11 +86,9 @@ export default async function handler(
         },
       });
 
-      // Send Telegram notification (non-blocking)
+      // Await Telegram notification so serverless runtime delivers before freezing
       const { notifyNewComment } = await import('@/services/telegram');
-      notifyNewComment(name.trim(), slug, type, message.trim()).catch((err) => {
-        console.error('Failed to send Telegram notification:', err);
-      });
+      await notifyNewComment(name.trim(), slug, type, message.trim());
 
       res.status(201).json({
         status: true,

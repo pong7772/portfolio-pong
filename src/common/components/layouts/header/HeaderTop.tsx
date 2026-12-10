@@ -7,6 +7,7 @@ import { MdVerified as VerifiedIcon } from 'react-icons/md';
 
 import { MENU_ITEMS } from '@/common/constant/menu';
 import { CommandPaletteContext } from '@/common/context/CommandPaletteContext';
+import { useVisitorCount } from '@/common/hooks/useVisitorCount';
 
 import BackgroundAudioButton from '../../elements/BackgroundAudioButton';
 import Image from '../../elements/Image';
@@ -17,6 +18,7 @@ import Profile from '../../sidebar/Profile';
 const HeaderTop = () => {
   const { setIsOpen } = useContext(CommandPaletteContext);
   const router = useRouter();
+  const visitors = useVisitorCount();
 
   const menus = MENU_ITEMS.filter((item) => item.isShow);
 
@@ -75,6 +77,15 @@ const HeaderTop = () => {
         </nav>
 
         <div className='flex flex-shrink-0 items-center gap-2.5'>
+          <div
+            title='Unique visitor sessions'
+            className='hidden items-center gap-1 rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 py-1.5 text-xs font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 lg:flex'
+          >
+            <span>Visitors:</span>
+            <span className='font-semibold text-neutral-900 dark:text-neutral-100'>
+              {visitors.toLocaleString()}
+            </span>
+          </div>
           <button
             type='button'
             onClick={() => setIsOpen(true)}
