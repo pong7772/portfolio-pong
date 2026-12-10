@@ -1,7 +1,5 @@
 const nextConfig = {
   reactStrictMode: true,
-  // Enable SWC minification for better performance
-  swcMinify: true,
   // Compress output
   compress: true,
   // Optimize images

@@ -5,5 +5,5 @@
       "maxDuration": 10
     }
   },
-  "buildCommand": "prisma generate && next build"
+  "buildCommand": "prisma generate && DIRECT_URL=\"${DIRECT_URL:-${POSTGRES_URL:-$DATABASE_URL}}\" prisma db push --skip-generate && yarn build"
 }
